@@ -10,7 +10,7 @@ export const backupDataSchema = z.strictObject({
   products: z.array(
     z.strictObject({
       ...audit,
-      type: z.enum(['YAHOO_FINANCE', 'CUSTOM']),
+      type: z.enum(['YAHOO_FINANCE', 'CUSTOM', 'VALUATED']),
       assetCategory: z.enum([
         'STOCKS',
         'BONDS_LOANS',
@@ -51,6 +51,39 @@ export const backupDataSchema = z.strictObject({
       note: z.string().nullable(),
     }),
   ),
+  valuated: z
+    .array(
+      z.strictObject({
+        ...audit,
+        productId: id,
+        currency: z.string(),
+      }),
+    )
+    .default([]),
+  valuations: z
+    .array(
+      z.strictObject({
+        ...audit,
+        valuatedProductDataId: id,
+        value: z.number(),
+        valueEur: z.number().nullable(),
+        date: timestamp,
+        note: z.string().nullable(),
+      }),
+    )
+    .default([]),
+  valuatedContributions: z
+    .array(
+      z.strictObject({
+        ...audit,
+        valuatedProductDataId: id,
+        amount: z.number(),
+        amountEur: z.number().nullable(),
+        date: timestamp,
+        note: z.string().nullable(),
+      }),
+    )
+    .default([]),
   productSnapshots: z.array(
     z.strictObject({
       id,

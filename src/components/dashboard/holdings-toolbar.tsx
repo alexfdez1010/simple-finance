@@ -10,14 +10,28 @@ import {
   Select,
   TextField,
 } from '@heroui/react';
-import { MagnifyingGlass, SlidersHorizontal, X } from '@phosphor-icons/react';
-import type { HoldingsSort } from './holdings-query';
+import {
+  FunnelSimple,
+  MagnifyingGlass,
+  SlidersHorizontal,
+  X,
+} from '@phosphor-icons/react';
+import type { HoldingsSort, HoldingsTypeFilter } from './holdings-query';
+
+const TYPE_OPTIONS: readonly [HoldingsTypeFilter, string][] = [
+  ['ALL', 'All types'],
+  ['YAHOO_FINANCE', 'Yahoo Finance'],
+  ['CUSTOM', 'Custom'],
+  ['VALUATED', 'Valuated'],
+];
 
 interface HoldingsToolbarProps {
   query: string;
   sort: HoldingsSort;
+  typeFilter?: HoldingsTypeFilter;
   onQueryChange: (query: string) => void;
   onSortChange: (sort: HoldingsSort) => void;
+  onTypeFilterChange?: (typeFilter: HoldingsTypeFilter) => void;
 }
 
 /**
@@ -29,8 +43,10 @@ interface HoldingsToolbarProps {
 export function HoldingsToolbar({
   query,
   sort,
+  typeFilter = 'ALL',
   onQueryChange,
   onSortChange,
+  onTypeFilterChange,
 }: HoldingsToolbarProps) {
   const inputId = useId();
   return (
@@ -73,6 +89,43 @@ export function HoldingsToolbar({
           )}
         </div>
       </TextField>
+      {onTypeFilterChange && (
+        <Select
+          aria-label="Filter by asset type"
+          className="w-full sm:w-44"
+          variant="secondary"
+          value={typeFilter}
+          onChange={(value) => {
+            if (
+              value === 'ALL' ||
+              value === 'YAHOO_FINANCE' ||
+              value === 'CUSTOM' ||
+              value === 'VALUATED'
+            ) {
+              onTypeFilterChange(value);
+            }
+          }}
+        >
+          <Label className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <FunnelSimple aria-hidden size={13} />
+            Asset type
+          </Label>
+          <Select.Trigger className="min-h-12 rounded-xl border-transparent">
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Select.Popover>
+            <ListBox aria-label="Asset type options" selectionMode="single">
+              {TYPE_OPTIONS.map(([id, label]) => (
+                <ListBox.Item key={id} id={id} textValue={label}>
+                  {label}
+                  <ListBox.ItemIndicator />
+                </ListBox.Item>
+              ))}
+            </ListBox>
+          </Select.Popover>
+        </Select>
+      )}
       <Select
         aria-label="Sort holdings"
         className="w-full sm:w-48"

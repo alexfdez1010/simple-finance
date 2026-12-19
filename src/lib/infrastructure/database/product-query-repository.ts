@@ -1,7 +1,7 @@
 /** Query, update, and delete repository operations for financial products. */
 
 import { prisma } from './prisma-client';
-import { mapCustomData } from './product-mappers';
+import { mapCustomData, mapValuatedData } from './product-mappers';
 import type {
   FinancialProduct,
   UpdateProductQuantityInput,
@@ -16,6 +16,7 @@ export async function findProductById(
     include: {
       yahoo: true,
       custom: { include: { contributions: true } },
+      valuated: { include: { valuations: true, contributions: true } },
     },
   });
   if (!product) return null;
@@ -29,21 +30,36 @@ export async function findProductById(
       custom: mapCustomData(product.custom),
     };
   }
+  if (product.type === 'VALUATED' && product.valuated) {
+    return {
+      ...product,
+      type: 'VALUATED',
+      valuated: mapValuatedData(product.valuated),
+    };
+  }
   return null;
 }
 
-/** Returns all products with embedded contributions, newest first. */
+/** Returns all products with embedded contributions and valuations, newest first. */
 export async function findAllProducts(): Promise<FinancialProduct[]> {
   const products = await prisma.financialProduct.findMany({
     include: {
       yahoo: true,
       custom: { include: { contributions: true } },
+      valuated: { include: { valuations: true, contributions: true } },
     },
     orderBy: { createdAt: 'desc' },
   });
   return products.map((product): FinancialProduct => {
     if (product.type === 'YAHOO_FINANCE' && product.yahoo) {
       return { ...product, type: 'YAHOO_FINANCE', yahoo: product.yahoo };
+    }
+    if (product.type === 'VALUATED' && product.valuated) {
+      return {
+        ...product,
+        type: 'VALUATED',
+        valuated: mapValuatedData(product.valuated),
+      };
     }
     return {
       ...product,

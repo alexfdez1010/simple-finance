@@ -15,7 +15,7 @@ const SKILL_NAME = 'simple-finance';
 export function buildSkillMarkdown(serverUrl: string): string {
   return `---
 name: ${SKILL_NAME}
-description: Personal investment portfolio. Add, update, list and delete financial assets (Yahoo Finance tickers and custom fixed-rate products) through the simple-finance MCP server. Activate when the user mentions logging an investment, updating a holding, listing their portfolio, or removing an asset.
+description: Personal investment portfolio. Add, update, list and delete financial assets (Yahoo Finance tickers, custom fixed-rate products, and valuated assets with dated valuations) through the simple-finance MCP server. Activate when the user mentions logging an investment, recording a valuation, updating a holding, listing their portfolio, or removing an asset.
 ---
 
 # Simple Finance
@@ -38,14 +38,23 @@ The server exposes the following tools — discover their exact input schemas vi
 | \`add_custom_contribution\` | Append a deposit (positive) or withdrawal (negative) to a custom asset. |
 | \`update_custom_contribution\` | Edit an existing contribution by id. |
 | \`delete_custom_contribution\` | Remove a contribution by id. |
+| \`add_valuated_asset\` | Create a valuated asset (e.g. an AI-managed investment) with an initial dated valuation and initial contribution. |
+| \`update_valuated_asset\` | Replace metadata of a valuated asset (currency is fixed at creation). |
+| \`add_valuation\` | Record a new dated total value for a valuated asset to track performance over time. |
+| \`update_valuation\` | Edit an existing dated valuation by valuationId. |
+| \`delete_valuation\` | Remove a dated valuation by valuationId. |
+| \`add_valuated_contribution\` | Record a positive deposit or negative withdrawal on a valuated asset for real cash-flow-adjusted return (XIRR). |
+| \`update_valuated_contribution\` | Edit an existing valuated asset contribution by contributionId. |
+| \`delete_valuated_contribution\` | Remove a valuated asset contribution by contributionId. |
 
 ## Conventions
 
-- Dates are \`YYYY-MM-DD\`. Default \`purchaseDate\` / \`firstMovementDate\` to today (UTC) when the user omits one.
+- Dates are \`YYYY-MM-DD\`. Default \`purchaseDate\` / \`firstMovementDate\` / \`initialDate\` / \`date\` to today (UTC) when the user omits one.
 - Yahoo \`purchasePrice\` is per share, **in EUR**.
 - Custom \`firstMovementAmount\` is in the given \`currency\` (one of EUR, USD, BTC, ETH, XAUT) and stored as the asset's first contribution. No EUR conversion happens at rest.
-- Currency is locked at creation; subsequent contributions and updates are always in that same currency.
-- Confirm destructive operations (\`delete_asset\`, \`delete_custom_contribution\`, \`update_*\`) before invoking.
+- Valuated assets track investments whose live price cannot be fetched automatically (such as AI-managed funds). Creating one with \`initialValue > 0\` automatically records both the initial valuation and initial positive contribution. Record total asset values via \`add_valuation\` and any later deposits (\`amount > 0\`) or withdrawals (\`amount < 0\`) via \`add_valuated_contribution\` so the app separates net invested capital from market gain and computes real cash-flow-adjusted annualized return (XIRR, falling back to CAGR without contributions) for profit projections and FIRE simulations.
+- Currency is locked at creation; subsequent contributions, valuations, and updates are always in that same currency.
+- Confirm destructive operations (\`delete_asset\`, \`delete_custom_contribution\`, \`delete_valuation\`, \`delete_valuated_contribution\`, \`update_*\`) before invoking.
 `;
 }
 

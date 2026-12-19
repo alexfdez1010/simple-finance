@@ -3,6 +3,10 @@
 import { DetailItem } from '@/components/products/detail-item';
 import { calculateNetInvestedFromContributions } from '@/lib/domain/services/custom-product-calculator';
 import {
+  calculateValuatedNetInvested,
+  getEarliestValuation,
+} from '@/lib/domain/services/valuated-product-calculator';
+import {
   formatInCurrency,
   type DisplayCurrency,
 } from '@/lib/utils/format-currency';
@@ -60,6 +64,44 @@ export function ProductDetails({
           value={expectedReturn}
           className={getReturnTone(expectedAnnualReturn)}
         />
+      </dl>
+    );
+  }
+
+  if (product.type === 'VALUATED') {
+    const earliest = getEarliestValuation(product.valuated.valuations);
+    const hasContributions = product.valuated.contributions.length > 0;
+    const netInvested = hasContributions
+      ? calculateValuatedNetInvested(product.valuated.contributions)
+      : (earliest?.value ?? null);
+    const valuatedReturn =
+      expectedAnnualReturn == null
+        ? 'Need 2+ valuations'
+        : formatPercentage(expectedAnnualReturn * 100);
+    return (
+      <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3">
+        <DetailItem
+          label="Net invested"
+          value={
+            netInvested == null
+              ? '—'
+              : formatInCurrency(
+                  netInvested,
+                  product.valuated.currency as DisplayCurrency,
+                  1,
+                )
+          }
+        />
+        <DetailItem
+          label={hasContributions ? 'Annual return' : 'Implied CAGR'}
+          value={valuatedReturn}
+          className={getReturnTone(expectedAnnualReturn)}
+        />
+        <DetailItem
+          label="Valuations"
+          value={String(product.valuated.valuations.length)}
+        />
+        <DetailItem label="Currency" value={product.valuated.currency} />
       </dl>
     );
   }

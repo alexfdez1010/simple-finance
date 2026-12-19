@@ -29,6 +29,7 @@ import { combineExpectedReturn } from './custom-expected-return';
 import { calculateCustomReturnBasisEur } from './custom-return-basis';
 import { ensureContributionEurAmounts } from './contribution-eur-backfill';
 import { convertProductAmountToEur } from './product-currency-converter';
+import { enrichValuatedProduct } from './valuated-enrichment';
 
 export interface ProductEnrichmentOptions {
   fetchYahooQuote?: (symbol: string) => Promise<YahooQuote | null>;
@@ -88,6 +89,10 @@ export async function enrichProductsWithEurValues(
           investedEur,
           expectedAnnualReturn,
         };
+      }
+
+      if (p.type === 'VALUATED') {
+        return enrichValuatedProduct(p, valuationDate);
       }
 
       // Custom products are sized by their contributions list — quantity

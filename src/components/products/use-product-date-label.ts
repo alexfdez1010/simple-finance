@@ -2,6 +2,7 @@
 'use client';
 
 import { useCallback, useSyncExternalStore } from 'react';
+import { getLatestValuation } from '@/lib/domain/services/valuated-product-calculator';
 import type { FinancialProduct } from '@/lib/domain/models/product.types';
 
 /** Provides a no-op subscription for a hydration-safe client snapshot. */
@@ -25,15 +26,18 @@ export function useProductDateLabel(product: FinancialProduct): string {
     const date =
       product.type === 'YAHOO_FINANCE'
         ? product.yahoo.purchaseDate
-        : product.custom.contributions[0]?.date;
+        : product.type === 'CUSTOM'
+          ? product.custom.contributions[0]?.date
+          : getLatestValuation(product.valuated.valuations)?.date;
 
     if (!date) return '';
 
-    return new Date(date).toLocaleDateString('en-US', {
+    const formatted = new Date(date).toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
     });
+    return product.type === 'VALUATED' ? `Valued ${formatted}` : formatted;
   }, [product]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

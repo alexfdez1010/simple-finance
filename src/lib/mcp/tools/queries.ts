@@ -23,7 +23,7 @@ export function registerQueryTools(server: McpServer): void {
     {
       title: 'List financial assets',
       description:
-        'List every financial asset (Yahoo Finance and custom fixed-rate) in the portfolio, most recently created first.',
+        'List every financial asset (Yahoo Finance, custom fixed-rate, and valuated assets with dated valuations) in the portfolio, most recently created first.',
       inputSchema: {},
     },
     async () => ok(await findAllProducts()),

@@ -9,13 +9,14 @@ import { TrendDown, TrendUp } from '@phosphor-icons/react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
+import type { ProductType } from '@/lib/domain/models/product.types';
 
 interface PerformerData {
   name: string;
   symbol: string;
   returnPct: number;
   returnValue: number;
-  type: 'YAHOO_FINANCE' | 'CUSTOM';
+  type: ProductType;
 }
 
 interface TopPerformersProps {

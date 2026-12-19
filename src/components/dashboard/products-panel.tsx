@@ -7,7 +7,11 @@ import { Plus, MagnifyingGlass } from '@phosphor-icons/react';
 import { ProductCard } from '@/components/products/product-card';
 import { PortfolioArtwork } from '@/components/visuals/portfolio-artwork';
 import { HoldingsToolbar } from './holdings-toolbar';
-import { queryHoldings, type HoldingsSort } from './holdings-query';
+import {
+  queryHoldings,
+  type HoldingsSort,
+  type HoldingsTypeFilter,
+} from './holdings-query';
 import type {
   FinancialProduct,
   ProductWithValue,
@@ -38,7 +42,8 @@ export function ProductsPanel({
 }: ProductsPanelProps) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<HoldingsSort>('value');
-  const filtered = queryHoldings(products, query, sort);
+  const [typeFilter, setTypeFilter] = useState<HoldingsTypeFilter>('ALL');
+  const filtered = queryHoldings(products, query, sort, typeFilter);
 
   return (
     <div className="space-y-6">
@@ -95,8 +100,10 @@ export function ProductsPanel({
           <HoldingsToolbar
             query={query}
             sort={sort}
+            typeFilter={typeFilter}
             onQueryChange={setQuery}
             onSortChange={setSort}
+            onTypeFilterChange={setTypeFilter}
           />
           <p
             role="status"
@@ -122,7 +129,10 @@ export function ProductsPanel({
                 <Button
                   className="min-h-11"
                   variant="outline"
-                  onPress={() => setQuery('')}
+                  onPress={() => {
+                    setQuery('');
+                    setTypeFilter('ALL');
+                  }}
                 >
                   Show all holdings
                 </Button>

@@ -6,14 +6,15 @@
 'use client';
 
 import { Modal, Tabs } from '@heroui/react';
-import { ChartLineUp, Vault } from '@phosphor-icons/react';
+import { ChartLineUp, Pulse, Vault } from '@phosphor-icons/react';
 import { YahooProductForm } from '@/components/products/yahoo-product-form';
 import { CustomProductForm } from '@/components/products/custom-product-form';
+import { ValuatedProductForm } from '@/components/products/valuated-product-form';
 
 interface AddProductDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultTab?: 'yahoo' | 'custom';
+  defaultTab?: 'yahoo' | 'custom' | 'valuated';
 }
 
 /**
@@ -53,7 +54,7 @@ export function AddProductDialog({
                 Add Product
               </Modal.Heading>
               <p className="max-w-md text-sm text-muted-foreground">
-                Choose a market asset or a fixed-rate investment
+                Choose a market asset, fixed-rate investment, or valuated fund
               </p>
             </Modal.Header>
             <Modal.Body className="pt-2">
@@ -89,7 +90,21 @@ export function AddProductDialog({
                         weight="duotone"
                         className="shrink-0 max-[359px]:hidden"
                       />
-                      Custom Product
+                      Custom
+                    </span>
+                  </Tabs.Tab>
+                  <Tabs.Tab
+                    id="valuated"
+                    className="flex-1 px-2 text-xs sm:text-sm"
+                  >
+                    <span className="flex items-center justify-center gap-2 whitespace-nowrap">
+                      <Pulse
+                        aria-hidden
+                        size={18}
+                        weight="duotone"
+                        className="shrink-0 max-[359px]:hidden"
+                      />
+                      Valuated
                     </span>
                   </Tabs.Tab>
                 </Tabs.List>
@@ -98,6 +113,9 @@ export function AddProductDialog({
                 </Tabs.Panel>
                 <Tabs.Panel id="custom" className="pt-5">
                   <CustomProductForm onSuccess={handleSuccess} />
+                </Tabs.Panel>
+                <Tabs.Panel id="valuated" className="pt-5">
+                  <ValuatedProductForm onSuccess={handleSuccess} />
                 </Tabs.Panel>
               </Tabs>
             </Modal.Body>

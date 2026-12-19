@@ -10,10 +10,18 @@
 
 import { PencilSimple, Trash } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
-import type { CustomContribution } from '@/lib/domain/models/product.types';
+import type {
+  CustomContribution,
+  ValuatedContribution,
+} from '@/lib/domain/models/product.types';
+
+type ContributionDisplay = Pick<
+  CustomContribution | ValuatedContribution,
+  'id' | 'amount' | 'date' | 'note'
+>;
 
 interface Props {
-  contribution: CustomContribution;
+  contribution: ContributionDisplay;
   symbol: string;
   busy: boolean;
   onEdit: () => void;

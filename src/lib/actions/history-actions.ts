@@ -28,6 +28,8 @@ import { getCurrencyExpectedReturnVsEur } from '@/lib/infrastructure/currency/cu
 import { calculateCustomProductValueFromContributions } from '@/lib/domain/services/custom-product-calculator';
 import { combineExpectedReturn } from '@/lib/domain/services/custom-expected-return';
 import { convertProductAmountToEur } from '@/lib/domain/services/product-currency-converter';
+import { buildValuatedHistory } from '@/lib/domain/services/valuated-history';
+import type { ProductType } from '@/lib/domain/models/product.types';
 
 export interface HistoryPoint {
   /** ISO yyyy-mm-dd */
@@ -38,7 +40,7 @@ export interface HistoryPoint {
 
 export interface ProductHistoryResult {
   history: HistoryPoint[];
-  type: 'YAHOO_FINANCE' | 'CUSTOM';
+  type: ProductType;
   /**
    * Annual expected return as decimal (0.07 = 7%). Yahoo: 5y geomean of
    * monthly closes. Custom: contractual yield compounded with the 5y FX
@@ -88,6 +90,19 @@ export async function getProductHistoryAction(
       return {
         history: series,
         type: 'YAHOO_FINANCE',
+        expectedAnnualReturn,
+      };
+    }
+
+    if (product.type === 'VALUATED') {
+      const { history, expectedAnnualReturn } = await buildValuatedHistory(
+        product,
+        snapshots,
+        today,
+      );
+      return {
+        history,
+        type: 'VALUATED',
         expectedAnnualReturn,
       };
     }

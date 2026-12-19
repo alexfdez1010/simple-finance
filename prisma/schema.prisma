@@ -23,6 +23,7 @@ datasource db {
 enum ProductType {
   YAHOO_FINANCE
   CUSTOM
+  VALUATED
 
   @@map("product_type")
 }
@@ -57,6 +58,7 @@ model FinancialProduct {
   snapshots ProductSnapshot[]
   yahoo     YahooFinanceData?
   custom    CustomProductData?
+  valuated  ValuatedProductData?
 
   @@index([type])
   @@index([assetCategory])
@@ -118,6 +120,61 @@ model CustomProductContribution {
 
   @@index([customProductDataId, date])
   @@map("custom_product_contributions")
+}
+
+/// Valuated product specific data for investments whose value is recorded
+/// manually (or by an AI agent) at discrete dates rather than fetched live.
+/// Currency is set on creation and treated as immutable thereafter.
+model ValuatedProductData {
+  id        String   @id @default(cuid())
+  productId String   @unique
+  currency  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product       FinancialProduct              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  valuations    ValuatedProductValuation[]
+  contributions ValuatedProductContribution[]
+
+  @@map("valuated_product_data")
+}
+
+/// A single dated total valuation for a valuated product.
+/// `value` is stored in the parent product's currency (>= 0). `valueEur`
+/// freezes its EUR equivalent on `date` using historical FX rates.
+model ValuatedProductValuation {
+  id                    String   @id @default(cuid())
+  valuatedProductDataId String
+  value                 Float
+  valueEur              Float?
+  date                  DateTime
+  note                  String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  valuatedProduct ValuatedProductData @relation(fields: [valuatedProductDataId], references: [id], onDelete: Cascade)
+
+  @@index([valuatedProductDataId, date])
+  @@map("valuated_product_valuations")
+}
+
+/// A single deposit (positive amount) or withdrawal (negative amount) on a
+/// valuated product. Used to separate real net invested capital from market
+/// performance and compute cash-flow-adjusted annualized return (XIRR).
+model ValuatedProductContribution {
+  id                    String   @id @default(cuid())
+  valuatedProductDataId String
+  amount                Float
+  amountEur             Float?
+  date                  DateTime
+  note                  String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  valuatedProduct ValuatedProductData @relation(fields: [valuatedProductDataId], references: [id], onDelete: Cascade)
+
+  @@index([valuatedProductDataId, date])
+  @@map("valuated_product_contributions")
 }
 
 /// Daily snapshot of product value

@@ -9,6 +9,7 @@ import { Modal } from '@heroui/react';
 import { Badge } from '@/components/ui/badge';
 import { EditYahooForm } from '@/components/products/edit-yahoo-form';
 import { EditCustomForm } from '@/components/products/edit-custom-form';
+import { EditValuatedForm } from '@/components/products/edit-valuated-form';
 import type { FinancialProduct } from '@/lib/domain/models/product.types';
 
 interface EditProductDialogProps {
@@ -35,7 +36,12 @@ export function EditProductDialog({
     onOpenChange(false);
   };
 
-  const isYahoo = product.type === 'YAHOO_FINANCE';
+  const typeBadge =
+    product.type === 'YAHOO_FINANCE'
+      ? 'Yahoo Finance'
+      : product.type === 'CUSTOM'
+        ? 'Custom'
+        : 'Valuated';
 
   return (
     <Modal>
@@ -58,19 +64,19 @@ export function EditProductDialog({
                 <Modal.Heading className="font-serif text-xl tracking-tight">
                   Edit Product
                 </Modal.Heading>
-                <Badge variant="secondary">
-                  {isYahoo ? 'Yahoo Finance' : 'Custom'}
-                </Badge>
+                <Badge variant="secondary">{typeBadge}</Badge>
               </div>
               <p className="truncate text-sm text-muted-foreground">
                 {product.name}
               </p>
             </Modal.Header>
             <Modal.Body className="pt-3">
-              {isYahoo ? (
+              {product.type === 'YAHOO_FINANCE' ? (
                 <EditYahooForm product={product} onSuccess={handleSuccess} />
-              ) : (
+              ) : product.type === 'CUSTOM' ? (
                 <EditCustomForm product={product} onSuccess={handleSuccess} />
+              ) : (
+                <EditValuatedForm product={product} onSuccess={handleSuccess} />
               )}
             </Modal.Body>
           </Modal.Dialog>

@@ -100,6 +100,59 @@ export const contributionFields = {
 };
 
 /**
+ * Fields used when creating a valuated asset (e.g. an AI-managed investment
+ * tracked via dated valuations rather than live market quotes).
+ */
+export const valuatedCreateFields = {
+  name: z.string().min(1).max(200),
+  currency: z.enum(ASSET_CURRENCIES).optional(),
+  initialValue: z
+    .number()
+    .min(0)
+    .describe('Initial total asset value in the product currency (>= 0).'),
+  initialDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD'),
+  note: z.string().max(500).optional(),
+  assetCategory: assetCategoryField,
+  daysToLiquidity: daysToLiquidityField,
+};
+
+/**
+ * Fields used when updating a valuated asset's metadata. Currency is fixed at
+ * creation and valuations are managed via the dedicated valuation tools.
+ */
+export const valuatedUpdateFields = {
+  name: z.string().min(1).max(200),
+  assetCategory: assetCategoryField,
+  daysToLiquidity: daysToLiquidityField,
+};
+
+/**
+ * Fields used when adding or updating a single dated valuation.
+ */
+export const valuationFields = {
+  value: z
+    .number()
+    .min(0)
+    .describe('Total asset value in the product currency on date (>= 0).'),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD'),
+  note: z.string().max(500).optional(),
+};
+
+/**
+ * Fields used when adding or updating a signed contribution on a valuated asset.
+ */
+export const valuatedContributionFields = {
+  amount: z
+    .number()
+    .refine((v) => Number.isFinite(v) && v !== 0, 'Amount must be non-zero')
+    .describe(
+      'Signed contribution in product currency: positive (> 0) = deposit, negative (< 0) = withdrawal.',
+    ),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD'),
+  note: z.string().max(500).optional(),
+};
+
+/**
  * Wraps an arbitrary value as an MCP text content payload.
  *
  * @param value - JSON-serializable value to return as the tool's text result

@@ -14,6 +14,9 @@ describe('portable finance backup validation', () => {
       YahooFinanceData: 'yahoo',
       CustomProductData: 'custom',
       CustomProductContribution: 'contributions',
+      ValuatedProductData: 'valuated',
+      ValuatedProductValuation: 'valuations',
+      ValuatedProductContribution: 'valuatedContributions',
       ProductSnapshot: 'productSnapshots',
       PortfolioSnapshot: 'portfolioSnapshots',
       RunwaySettings: 'runwaySettings',
@@ -49,6 +52,23 @@ describe('portable finance backup validation', () => {
     ) as (keyof typeof fixture.data)[])
       fixture.data[key] = [];
     expect(backupSchema.safeParse(fixture).success).toBe(true);
+  });
+
+  it('accepts legacy version-1 backups that omit valuated, valuations, and valuatedContributions arrays', () => {
+    const fixture = financeBackupFixture();
+    fixture.data.products = fixture.data.products.filter(
+      (p) => p.type !== 'VALUATED',
+    );
+    const legacy = structuredClone(fixture) as Record<string, unknown>;
+    const legacyData = legacy.data as Record<string, unknown>;
+    delete legacyData.valuated;
+    delete legacyData.valuations;
+    delete legacyData.valuatedContributions;
+
+    const parsed = parseBackup(JSON.stringify(legacy));
+    expect(parsed.data.valuated).toEqual([]);
+    expect(parsed.data.valuations).toEqual([]);
+    expect(parsed.data.valuatedContributions).toEqual([]);
   });
 
   it.each([
@@ -104,6 +124,24 @@ describe('portable finance backup validation', () => {
       'orphan movement',
       (copy: ReturnType<typeof financeBackupFixture>) => {
         copy.data.contributions[0].customProductDataId = 'missing';
+      },
+    ],
+    [
+      'wrong valuated detail type',
+      (copy: ReturnType<typeof financeBackupFixture>) => {
+        copy.data.valuated[0].productId = 'yahoo';
+      },
+    ],
+    [
+      'orphan valuation',
+      (copy: ReturnType<typeof financeBackupFixture>) => {
+        copy.data.valuations[0].valuatedProductDataId = 'missing';
+      },
+    ],
+    [
+      'orphan valuated contribution',
+      (copy: ReturnType<typeof financeBackupFixture>) => {
+        copy.data.valuatedContributions[0].valuatedProductDataId = 'missing';
       },
     ],
     [

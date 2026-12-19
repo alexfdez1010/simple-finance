@@ -43,6 +43,80 @@ export const createCustomProductSchema = z.object({
     .min(0, 'Days cannot be negative'),
 });
 
+const currencySchema = z.enum(['EUR', 'USD', 'BTC', 'ETH', 'XAUT']);
+
+/** Schema for creating a valuated product with its initial dated valuation. */
+export const createValuatedProductSchema = z.object({
+  name: z.string().min(1, 'Name is required').max(200, 'Name too long'),
+  currency: currencySchema.default('EUR'),
+  initialValue: z.number().min(0, 'Initial value cannot be negative'),
+  initialDate: z.coerce.date(),
+  note: z.string().max(500, 'Note too long').nullable().optional(),
+  assetCategory: assetCategorySchema,
+  daysToLiquidity: z
+    .number()
+    .int('Days must be a whole number')
+    .min(0, 'Days cannot be negative'),
+});
+
+/** Schema for updating valuated product metadata. */
+export const updateValuatedProductSchema = z.object({
+  productId: z.string().min(1, 'Product ID is required'),
+  name: z.string().min(1, 'Name is required').max(200, 'Name too long'),
+  assetCategory: assetCategorySchema,
+  daysToLiquidity: z
+    .number()
+    .int('Days must be a whole number')
+    .min(0, 'Days cannot be negative'),
+});
+
+/** Schema for adding a dated valuation to a valuated product. */
+export const addValuationSchema = z.object({
+  valuatedProductDataId: z.string().min(1, 'Valuated product ID is required'),
+  value: z.number().min(0, 'Value cannot be negative'),
+  date: z.coerce.date(),
+  note: z.string().max(500, 'Note too long').nullable().optional(),
+});
+
+/** Schema for updating an existing valuation. */
+export const updateValuationSchema = z.object({
+  id: z.string().min(1, 'Valuation ID is required'),
+  value: z.number().min(0, 'Value cannot be negative'),
+  date: z.coerce.date(),
+  note: z.string().max(500, 'Note too long').nullable().optional(),
+});
+
+/** Schema for deleting a valuation by id. */
+export const deleteValuationSchema = z.object({
+  id: z.string().min(1, 'Valuation ID is required'),
+});
+
+const signedNonZeroAmountSchema = z
+  .number()
+  .refine((v) => Number.isFinite(v), 'Amount must be a finite number')
+  .refine((v) => v !== 0, 'Amount must be non-zero');
+
+/** Schema for adding a signed contribution (deposit or withdrawal) to a valuated product. */
+export const addValuatedContributionSchema = z.object({
+  valuatedProductDataId: z.string().min(1, 'Valuated product ID is required'),
+  amount: signedNonZeroAmountSchema,
+  date: z.coerce.date(),
+  note: z.string().max(500, 'Note too long').nullable().optional(),
+});
+
+/** Schema for updating an existing valuated-product contribution. */
+export const updateValuatedContributionSchema = z.object({
+  id: z.string().min(1, 'Contribution ID is required'),
+  amount: signedNonZeroAmountSchema,
+  date: z.coerce.date(),
+  note: z.string().max(500, 'Note too long').nullable().optional(),
+});
+
+/** Schema for deleting a valuated-product contribution by id. */
+export const deleteValuatedContributionSchema = z.object({
+  id: z.string().min(1, 'Contribution ID is required'),
+});
+
 /**
  * Schema for updating product quantity
  */
@@ -62,6 +136,20 @@ export type CreateYahooFinanceProductDTO = z.infer<
   typeof createYahooFinanceProductSchema
 >;
 export type CreateCustomProductDTO = z.infer<typeof createCustomProductSchema>;
+export type CreateValuatedProductDTO = z.infer<
+  typeof createValuatedProductSchema
+>;
+export type UpdateValuatedProductDTO = z.infer<
+  typeof updateValuatedProductSchema
+>;
+export type AddValuationDTO = z.infer<typeof addValuationSchema>;
+export type UpdateValuationDTO = z.infer<typeof updateValuationSchema>;
+export type AddValuatedContributionDTO = z.infer<
+  typeof addValuatedContributionSchema
+>;
+export type UpdateValuatedContributionDTO = z.infer<
+  typeof updateValuatedContributionSchema
+>;
 export type UpdateProductQuantityDTO = z.infer<
   typeof updateProductQuantitySchema
 >;

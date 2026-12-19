@@ -9,8 +9,8 @@
 'use client';
 
 import { useId } from 'react';
-import { Button, Card, Chip } from '@heroui/react';
-import { Eye, PencilSimple, TrashSimple } from '@phosphor-icons/react';
+import { Card, Chip } from '@heroui/react';
+import { ProductCardActions } from '@/components/products/product-card-actions';
 import { ProductDetails } from '@/components/products/product-details';
 import { HoldingIdentity } from '@/components/products/holding-identity';
 import { useProductDateLabel } from '@/components/products/use-product-date-label';
@@ -34,13 +34,16 @@ interface ProductCardProps {
   onView?: (product: FinancialProduct) => void;
 }
 
-/**
- * Formats a return percentage without changing its financial value.
- * @param value - Percentage points; zero retains an explicit positive sign.
- * @returns A signed, two-decimal percentage string without side effects.
- */
+/** Formats a signed, two-decimal percentage string without side effects. */
 function formatPercentage(value: number): string {
   return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+}
+
+/** Returns the secondary identifier chip text for any product type. */
+function productChipLabel(product: FinancialProduct): string {
+  if (product.type === 'YAHOO_FINANCE') return product.yahoo.symbol;
+  if (product.type === 'CUSTOM') return product.custom.currency;
+  return `${product.valuated.currency} · Valuated`;
 }
 
 /**
@@ -64,13 +67,16 @@ export function ProductCard({
   const isYahoo = product.type === 'YAHOO_FINANCE';
   const totalValue = currentValueEur ?? currentValue * product.quantity;
   const dateString = useProductDateLabel(product);
-
-  const fallbackInvested = isYahoo
-    ? product.yahoo.purchasePrice * product.quantity
-    : 0;
-  const invested = investedEur ?? fallbackInvested;
+  const invested =
+    investedEur ??
+    (isYahoo ? product.yahoo.purchasePrice * product.quantity : 0);
   const returnValue = totalValue - invested;
-  const returnPct = invested > 0 ? (returnValue / invested) * 100 : 0;
+  const returnPct =
+    invested > 0
+      ? (returnValue / invested) * 100
+      : returnValue === 0
+        ? 0
+        : null;
   const isPositive = returnValue >= 0;
 
   return (
@@ -94,7 +100,7 @@ export function ProductCard({
                 variant="secondary"
                 className="text-[10px] font-medium"
               >
-                {isYahoo ? product.yahoo.symbol : product.custom.currency}
+                {productChipLabel(product)}
               </Chip>
               <span className="text-xs text-muted-foreground">
                 {assetCategoryLabel(product.assetCategory)}
@@ -116,7 +122,8 @@ export function ProductCard({
           <p
             className={`display-number mt-2 text-sm font-medium tracking-normal ${isPositive ? 'text-gain' : 'text-loss'}`}
           >
-            {formatCurrency(returnValue)} ({formatPercentage(returnPct)})
+            {formatCurrency(returnValue)}
+            {returnPct != null ? ` (${formatPercentage(returnPct)})` : ''}
           </p>
         </div>
 
@@ -139,55 +146,13 @@ export function ProductCard({
           />
         </div>
       </Card.Content>
-      {(onView || onEdit || onDelete) && (
-        <Card.Footer className="mx-6 px-0 py-2.5">
-          <div
-            className="flex w-full flex-wrap items-center gap-1"
-            role="group"
-            aria-label={`Actions for ${product.name}`}
-          >
-            {onView && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onPress={() => onView(product)}
-                aria-label="View product history"
-                aria-describedby={nameId}
-                className="mr-auto min-h-11 gap-2 rounded-xl text-xs font-medium"
-              >
-                <Eye aria-hidden size={16} />
-                History
-              </Button>
-            )}
-            {onEdit && (
-              <Button
-                variant="ghost"
-                size="sm"
-                isIconOnly
-                onPress={() => onEdit(product)}
-                aria-label="Edit product"
-                aria-describedby={nameId}
-                className="min-h-11 min-w-11 rounded-xl"
-              >
-                <PencilSimple aria-hidden size={16} />
-              </Button>
-            )}
-            {onDelete && (
-              <Button
-                variant="ghost"
-                size="sm"
-                isIconOnly
-                onPress={() => onDelete(product)}
-                aria-label="Delete product"
-                aria-describedby={nameId}
-                className="min-h-11 min-w-11 rounded-xl text-muted-foreground hover:text-loss"
-              >
-                <TrashSimple aria-hidden size={16} />
-              </Button>
-            )}
-          </div>
-        </Card.Footer>
-      )}
+      <ProductCardActions
+        product={product}
+        nameId={nameId}
+        onView={onView}
+        onEdit={onEdit}
+        onDelete={onDelete}
+      />
       <p className="px-6 pb-4 text-[10px] text-muted-foreground">
         {dateString}
       </p>

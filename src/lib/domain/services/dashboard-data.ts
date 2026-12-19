@@ -3,13 +3,16 @@
  * @module lib/domain/services/dashboard-data
  */
 
-import type { ProductWithValue } from '@/lib/domain/models/product.types';
+import type {
+  ProductType,
+  ProductWithValue,
+} from '@/lib/domain/models/product.types';
 import type { AssetCategory } from '@/lib/domain/models/asset-category';
 
 interface AllocationItem {
   name: string;
   value: number;
-  type: 'YAHOO_FINANCE' | 'CUSTOM';
+  type: ProductType;
 }
 
 interface CategoryAllocationItem {
@@ -22,7 +25,7 @@ interface PerformerItem {
   symbol: string;
   returnPct: number;
   returnValue: number;
-  type: 'YAHOO_FINANCE' | 'CUSTOM';
+  type: ProductType;
 }
 
 interface CurrencyAllocationItem {
@@ -108,7 +111,12 @@ export function computeDashboardData(
     const ret = current - invested;
     return {
       name: p.name,
-      symbol: p.type === 'YAHOO_FINANCE' ? p.yahoo.symbol : 'Custom',
+      symbol:
+        p.type === 'YAHOO_FINANCE'
+          ? p.yahoo.symbol
+          : p.type === 'CUSTOM'
+            ? 'Custom'
+            : 'Valuated',
       returnPct: invested > 0 ? (ret / invested) * 100 : 0,
       returnValue: ret,
       type: p.type,
@@ -121,7 +129,11 @@ export function computeDashboardData(
   const currencyMap = new Map<string, number>();
   for (const p of products) {
     const ccy =
-      p.type === 'CUSTOM' ? (p.custom.currency || 'EUR').toUpperCase() : 'EUR';
+      p.type === 'CUSTOM'
+        ? (p.custom.currency || 'EUR').toUpperCase()
+        : p.type === 'VALUATED'
+          ? (p.valuated.currency || 'EUR').toUpperCase()
+          : 'EUR';
     currencyMap.set(ccy, (currencyMap.get(ccy) ?? 0) + p.currentValueEur);
   }
   const currencyAllocation = Array.from(currencyMap.entries())

@@ -83,7 +83,12 @@ export function ProductHistoryDialog({ product, open, onOpenChange }: Props) {
   );
 
   if (!product) return null;
-  const isCustom = product.type === 'CUSTOM';
+  const badgeLabel =
+    product.type === 'YAHOO_FINANCE'
+      ? product.yahoo.symbol
+      : product.type === 'CUSTOM'
+        ? product.custom.currency
+        : `${product.valuated.currency} · Valuated`;
   const lastActual = data?.history[data.history.length - 1]?.value ?? 0;
   const splitDate = data?.history[data.history.length - 1]?.date;
   const canProject =
@@ -110,9 +115,7 @@ export function ProductHistoryDialog({ product, open, onOpenChange }: Props) {
                 <Modal.Heading className="min-w-0 break-words font-serif text-xl tracking-tight [overflow-wrap:anywhere]">
                   {product.name}
                 </Modal.Heading>
-                <Badge variant="secondary">
-                  {isCustom ? product.custom.currency : product.yahoo.symbol}
-                </Badge>
+                <Badge variant="secondary">{badgeLabel}</Badge>
               </div>
               <p className="text-sm text-muted-foreground">
                 Daily value in your display currency

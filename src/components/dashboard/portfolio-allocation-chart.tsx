@@ -10,11 +10,12 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import { ChartContainer } from '@/components/ui/chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
+import type { ProductType } from '@/lib/domain/models/product.types';
 
 interface AllocationItem {
   name: string;
   value: number;
-  type: 'YAHOO_FINANCE' | 'CUSTOM';
+  type: ProductType;
 }
 
 interface PortfolioAllocationChartProps {

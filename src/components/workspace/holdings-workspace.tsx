@@ -16,7 +16,7 @@ import type {
 import type { DisplayCurrency } from '@/lib/utils/format-currency';
 
 type HoldingsDialog =
-  | { kind: 'add'; source: 'yahoo' | 'custom' }
+  | { kind: 'add'; source: 'yahoo' | 'custom' | 'valuated' }
   | { kind: 'edit' | 'delete' | 'history'; product: FinancialProduct };
 
 const AddProductDialog = dynamic(() =>
@@ -101,6 +101,15 @@ export function HoldingsWorkspace({
           >
             <Plus aria-hidden size={16} />
             Custom Product
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="min-h-11"
+            onPress={() => showDialog({ kind: 'add', source: 'valuated' })}
+          >
+            <Plus aria-hidden size={16} />
+            Valuated Product
           </Button>
         </div>
       }

@@ -22,7 +22,10 @@ function hasValidRelations(data: BackupData): boolean {
   }
   const products = new Map(data.products.map((row) => [row.id, row.type]));
   const customIds = new Set(data.custom.map((row) => row.id));
-  const detailIds = [...data.yahoo, ...data.custom].map((row) => row.productId);
+  const valuatedIds = new Set(data.valuated.map((row) => row.id));
+  const detailIds = [...data.yahoo, ...data.custom, ...data.valuated].map(
+    (row) => row.productId,
+  );
   if (
     new Set(detailIds).size !== detailIds.length ||
     detailIds.length !== products.size
@@ -32,7 +35,19 @@ function hasValidRelations(data: BackupData): boolean {
     return false;
   if (data.custom.some((row) => products.get(row.productId) !== 'CUSTOM'))
     return false;
+  if (data.valuated.some((row) => products.get(row.productId) !== 'VALUATED'))
+    return false;
   if (data.contributions.some((row) => !customIds.has(row.customProductDataId)))
+    return false;
+  if (
+    data.valuations.some((row) => !valuatedIds.has(row.valuatedProductDataId))
+  )
+    return false;
+  if (
+    data.valuatedContributions.some(
+      (row) => !valuatedIds.has(row.valuatedProductDataId),
+    )
+  )
     return false;
   if (data.productSnapshots.some((row) => !products.has(row.productId)))
     return false;

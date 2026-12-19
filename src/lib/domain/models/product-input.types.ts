@@ -75,3 +75,61 @@ export interface UpdateContributionInput {
   date: Date;
   note?: string | null;
 }
+
+/** Input for creating a valuated product with its initial dated valuation. */
+export interface CreateValuatedProductInput {
+  name: string;
+  currency: string;
+  assetCategory: AssetCategory;
+  daysToLiquidity: number;
+  initialValuation: {
+    value: number;
+    valueEur: number;
+    date: Date;
+    note?: string | null;
+  };
+}
+
+/** Input for updating valuated-product metadata, excluding its fixed currency. */
+export interface UpdateValuatedProductInput {
+  productId: string;
+  name: string;
+  assetCategory: AssetCategory;
+  daysToLiquidity: number;
+}
+
+/** Persistence input for adding a valuation with its frozen EUR equivalent. */
+export interface AddValuationInput {
+  valuatedProductDataId: string;
+  value: number;
+  valueEur: number;
+  date: Date;
+  note?: string | null;
+}
+
+/** Persistence input for updating an existing valuation and its EUR equivalent. */
+export interface UpdateValuationInput {
+  id: string;
+  value: number;
+  valueEur: number;
+  date: Date;
+  note?: string | null;
+}
+
+/** Persistence input for adding a signed contribution to a valuated product. */
+export interface AddValuatedContributionInput {
+  valuatedProductDataId: string;
+  amount: number;
+  amountEur: number;
+  date: Date;
+  note?: string | null;
+}
+
+/** Persistence input for updating a valuated-product contribution and its EUR basis. */
+export interface UpdateValuatedContributionInput {
+  id: string;
+  amount: number;
+  amountEur: number;
+  date: Date;
+  note?: string | null;
+}

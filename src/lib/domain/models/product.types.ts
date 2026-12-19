@@ -7,22 +7,31 @@ import type { AssetCategory } from './asset-category';
 
 export type {
   AddContributionInput,
+  AddValuatedContributionInput,
+  AddValuationInput,
   CreateCustomProductInput,
+  CreateValuatedProductInput,
   CreateYahooFinanceProductInput,
   UpdateContributionInput,
   UpdateCustomProductInput,
   UpdateProductQuantityInput,
+  UpdateValuatedContributionInput,
+  UpdateValuatedProductInput,
+  UpdateValuationInput,
   UpdateYahooFinanceProductInput,
 } from './product-input.types';
 
-/**
- * Product type enumeration
- */
-export type ProductType = 'YAHOO_FINANCE' | 'CUSTOM';
+export type {
+  DailyPortfolioValue,
+  Portfolio,
+  PortfolioStatistics,
+  ProductSnapshot,
+} from './portfolio.types';
 
-/**
- * Base financial product interface
- */
+/** Product type enumeration */
+export type ProductType = 'YAHOO_FINANCE' | 'CUSTOM' | 'VALUATED';
+
+/** Base financial product interface */
 export interface BaseProduct {
   id: string;
   type: ProductType;
@@ -84,9 +93,56 @@ export interface CustomProduct extends BaseProduct {
 }
 
 /**
+ * Single dated valuation recorded for a valuated product.
+ * `value` is the total asset value in the product's currency (>= 0).
+ * `valueEur` freezes its EUR equivalent at `date` (nullable for fallback).
+ */
+export interface ValuatedValuation {
+  id: string;
+  value: number;
+  valueEur: number | null;
+  date: Date;
+  note: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/**
+ * Single dated deposit (positive) or withdrawal (negative) on a valuated product.
+ * `amount` is stored in the parent product's currency; `amountEur` freezes its
+ * EUR value on `date` using historical FX rates (nullable for fallback).
+ */
+export interface ValuatedContribution {
+  id: string;
+  amount: number;
+  amountEur: number | null;
+  date: Date;
+  note: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/**
+ * Valuated product whose value is recorded at discrete dates rather than
+ * fetched from a market feed. Real return is computed via XIRR over dated
+ * contributions and latest valuation (falling back to CAGR without contributions).
+ * `currency` is locked at creation just like CustomProduct.
+ */
+export interface ValuatedProduct extends BaseProduct {
+  type: 'VALUATED';
+  valuated: {
+    id: string;
+    currency: string; // 'EUR' | 'USD' | 'BTC' | 'ETH' | 'XAUT'
+    valuations: ValuatedValuation[];
+    contributions: ValuatedContribution[];
+  };
+}
+
+/**
  * Union type for all product types
  */
-export type FinancialProduct = YahooFinanceProduct | CustomProduct;
+export type FinancialProduct =
+  YahooFinanceProduct | CustomProduct | ValuatedProduct;
 
 /**
  * Product enriched with per-product totals in EUR. The dashboard, cron
@@ -116,52 +172,3 @@ export type ProductWithValue = FinancialProduct & {
   expectedAnnualReturn: number | null;
   simpleInterest?: import('./runway.types').RunwayHolding['simpleInterest'];
 };
-
-/**
- * Product snapshot representing value at a specific date
- */
-export interface ProductSnapshot {
-  id: string;
-  productId: string;
-  date: Date;
-  value: number;
-  quantity: number;
-  createdAt: Date;
-}
-
-/**
- * Portfolio containing multiple financial products
- */
-export interface Portfolio {
-  id: string;
-  name: string;
-  createdAt: Date;
-  updatedAt: Date;
-  products?: FinancialProduct[];
-}
-
-/**
- * Portfolio statistics
- */
-export interface PortfolioStatistics {
-  totalValue: number;
-  totalInvestment: number;
-  totalReturn: number;
-  totalReturnPercentage: number;
-  dailyChange: number;
-  dailyChangePercentage: number;
-  productCount: number;
-}
-
-/**
- * Daily portfolio value for charting
- */
-export interface DailyPortfolioValue {
-  date: Date;
-  value: number;
-  products: {
-    productId: string;
-    name: string;
-    value: number;
-  }[];
-}
