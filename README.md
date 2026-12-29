@@ -4,7 +4,7 @@ A production-ready portfolio tracker built with Next.js 16, React 19, TypeScript
 
 Built following **SOLID principles** and enterprise-level best practices with comprehensive test coverage.
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.2.12-black)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.1.0-blue)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.x-38bdf8)](https://tailwindcss.com/)
@@ -72,7 +72,7 @@ Better Auth provides email/password sign-in, revocable sessions and OAuth for MC
 
 ### Frontend
 
-- **[Next.js 16.2.12](https://nextjs.org/docs)** - React framework with App Router and Server Components
+- **[Next.js 16.5.3](https://nextjs.org/docs)** - React framework with App Router and Server Components
 - **[React 19.1.0](https://react.dev/)** - Latest React with concurrent features
 - **[TypeScript 5.x](https://www.typescriptlang.org/)** - Strict type safety throughout
 - **[TailwindCSS 4.x](https://tailwindcss.com/)** - Utility-first styling and design tokens

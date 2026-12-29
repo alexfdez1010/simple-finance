@@ -190,6 +190,8 @@ test('optionally enrolls an authenticator, gates web and OAuth login, recovers o
           expect(
             (await oauthContext.request.get(`${origin}/api/backup`)).status(),
           ).toBe(401);
+          // A value typed before hydration never reaches React state.
+          await oauthPage.waitForLoadState('networkidle');
           await oauthPage
             .getByLabel('Authentication code', { exact: true })
             .fill(totpFromUri(totpURI));
