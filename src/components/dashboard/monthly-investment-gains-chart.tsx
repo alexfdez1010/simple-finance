@@ -51,7 +51,7 @@ function GainTooltip({
 /**
  * Displays monthly monetary gains excluding signed cash flows, without mutation.
  * @param props - Completed monthly EUR gains, computed on the server.
- * @returns Chart and accessible data table; explains insufficient history.
+ * @returns Chart plus a screen-reader data table; explains insufficient history.
  */
 export function MonthlyInvestmentGainsChart({
   data,
@@ -60,7 +60,10 @@ export function MonthlyInvestmentGainsChart({
 }) {
   const { format } = useDisplayCurrency();
   return (
-    <Card aria-label="Monthly investment gains" className="h-full min-w-0">
+    <Card
+      aria-label="Monthly investment gains"
+      className="relative h-full min-w-0"
+    >
       <CardHeader>
         <CardTitle>Monthly Investment Gains</CardTitle>
         <CardDescription>
@@ -112,56 +115,41 @@ export function MonthlyInvestmentGainsChart({
                 </Bar>
               </BarChart>
             </ChartContainer>
-            <details className="mt-3 text-xs">
-              <summary className="cursor-pointer text-muted-foreground">
-                View monthly breakdown
-              </summary>
-              <div className="mt-3 overflow-x-auto">
-                <table className="w-full text-right tabular-nums">
-                  <caption className="sr-only">
-                    Monthly investment gains breakdown
-                  </caption>
-                  <thead>
-                    <tr>
+            <div className="sr-only">
+              <table>
+                <caption>Monthly investment gains breakdown</caption>
+                <thead>
+                  <tr>
+                    {[
+                      'Month',
+                      'Previous close',
+                      'Month close',
+                      'Net contributions',
+                      'Investment gain',
+                    ].map((label) => (
+                      <th key={label} scope="col">
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.map((row) => (
+                    <tr key={row.month}>
+                      <th scope="row">{formatMonth(row.month)}</th>
                       {[
-                        'Month',
-                        'Previous close',
-                        'Month close',
-                        'Net contributions',
-                        'Investment gain',
-                      ].map((label) => (
-                        <th
-                          key={label}
-                          scope="col"
-                          className="p-2 whitespace-nowrap"
-                        >
-                          {label}
-                        </th>
+                        row.openingValue,
+                        row.closingValue,
+                        row.netContributions,
+                        row.gain,
+                      ].map((value, index) => (
+                        <td key={index}>{format(value)}</td>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {data.map((row) => (
-                      <tr key={row.month}>
-                        <th scope="row" className="p-2">
-                          {formatMonth(row.month)}
-                        </th>
-                        {[
-                          row.openingValue,
-                          row.closingValue,
-                          row.netContributions,
-                          row.gain,
-                        ].map((value, index) => (
-                          <td key={index} className="p-2 whitespace-nowrap">
-                            {format(value)}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
         <p className="mt-3 text-xs text-muted-foreground">

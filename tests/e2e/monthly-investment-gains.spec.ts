@@ -53,7 +53,7 @@ test('shows monthly gains excluding deposits and withdrawals', async ({
   await page.goto('http://localhost:3000/dashboard/analytics');
   const card = page.getByLabel('Monthly investment gains', { exact: true });
   await expect(card.getByLabel('Investment gains by month')).toBeVisible();
-  await card.getByText('View monthly breakdown', { exact: true }).click();
+  await expect(card.locator('details')).toHaveCount(0);
   const row = card.getByRole('row').nth(1);
   await expect(row).toContainText(
     `${closing.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${closing.toISOString().slice(2, 4)}`,

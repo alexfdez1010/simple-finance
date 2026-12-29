@@ -32,7 +32,7 @@ export function ProjectionChart({
     (row, index) => row.month % 12 === 0 || index === data.length - 1,
   );
   return (
-    <section className="finance-card p-5 sm:p-6" aria-label={title}>
+    <section className="finance-card relative p-5 sm:p-6" aria-label={title}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-[15px] font-semibold tracking-tight">{title}</h3>
         {target && (
@@ -129,48 +129,31 @@ export function ProjectionChart({
           )}
         </LineChart>
       </ChartContainer>
-      <details className="mt-4 text-xs">
-        <summary className="min-h-8 cursor-pointer font-medium text-primary">
-          View yearly figures
-        </summary>
-        <div className="max-h-64 overflow-auto">
-          <table className="w-full text-right tabular-nums">
-            <caption className="sr-only">
-              {title} in the selected display currency
-            </caption>
-            <thead>
-              <tr>
-                <th className="p-2 text-left" scope="col">
-                  Year
-                </th>
-                <th className="p-2" scope="col">
-                  Capital
-                </th>
+      <div className="sr-only">
+        <table>
+          <caption>{title} in the selected display currency</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Capital</th>
+              {hasTarget && <th scope="col">FIRE target</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.month}>
+                <th scope="row">{Number((row.month / 12).toFixed(2))}</th>
+                <td>{format(row.balance)}</td>
                 {hasTarget && (
-                  <th className="p-2" scope="col">
-                    FIRE target
-                  </th>
+                  <td>
+                    {row.fireTarget == null ? '—' : format(row.fireTarget)}
+                  </td>
                 )}
               </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.month} className="odd:bg-default/50">
-                  <th scope="row" className="p-2 text-left font-normal">
-                    {Number((row.month / 12).toFixed(2))}
-                  </th>
-                  <td className="p-2">{format(row.balance)}</td>
-                  {hasTarget && (
-                    <td className="p-2">
-                      {row.fireTarget == null ? '—' : format(row.fireTarget)}
-                    </td>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

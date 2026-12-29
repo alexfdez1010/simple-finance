@@ -233,7 +233,7 @@ The dark balance panel anchors the overview; supporting capital, return, latest 
 
 The navigation rail shows the brand, five destinations, account security and sign-out, without a tagline. Page headings omit descriptions that only restate the title. Empty holdings summaries name the next step directly: “Add your first holding”, linking to the existing management workspace.
 
-Every chart window uses the shared `RangeSelector`; do not add per-chart button styles. Holding weights, currency exposure and contribution to return use directly labelled HTML bars instead of truncated chart axes. Weights use the complete portfolio, never the filtered list, and signed totals omit percentages. Months read “Apr 26” and chart card titles share the title role.
+Every chart window uses the shared `RangeSelector`; do not add per-chart button styles. Holding weights, currency exposure and contribution to return use directly labelled HTML bars instead of truncated chart axes. Weights use the complete portfolio, never the filtered list, and signed totals omit percentages. Charts never carry an accordion of their values: the tooltip shows them, with a visually hidden table for assistive technology. Months read “Apr 26” and chart card titles share the title role.
 
 ### Motion and Dialogs
 

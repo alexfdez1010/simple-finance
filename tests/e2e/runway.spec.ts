@@ -350,8 +350,7 @@ test('keeps the simulation usable on mobile and exposes readable chart figures',
     name: 'Building toward FIRE',
     exact: true,
   });
-  await chart.getByText('View yearly figures', { exact: true }).click();
-  await expect(chart.getByRole('table')).toBeVisible();
+  await expect(chart.locator('details')).toHaveCount(0);
   expect(await chart.getByRole('row').count()).toBeGreaterThan(2);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
