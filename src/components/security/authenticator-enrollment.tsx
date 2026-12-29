@@ -58,7 +58,7 @@ export function AuthenticatorEnrollment({
         <div className="flex flex-wrap gap-3">
           <button
             disabled={busy}
-            className="min-h-12 rounded-xl bg-foreground px-5 text-sm text-background disabled:opacity-50"
+            className="min-h-12 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
           >
             {busy ? 'Verifying…' : 'Activate 2FA'}
           </button>
@@ -66,7 +66,7 @@ export function AuthenticatorEnrollment({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="min-h-12 rounded-xl bg-surface-secondary px-5 text-sm"
+            className="min-h-12 rounded-xl bg-surface-secondary px-5 text-sm font-medium"
           >
             Cancel setup
           </button>

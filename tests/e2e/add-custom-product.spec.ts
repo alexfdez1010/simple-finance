@@ -35,7 +35,7 @@ test.describe('Add Custom Product', () => {
     ).toBeVisible();
 
     // Click the Custom Product tab
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
 
     // Fill in the product name
     const productName = `Test Savings Account ${Date.now()}`;
@@ -95,7 +95,7 @@ test.describe('Add Custom Product', () => {
   }) => {
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
 
     const productName = `High Yield Investment ${Date.now()}`;
     await page.getByLabel('Product Name').fill(productName);
@@ -137,7 +137,7 @@ test.describe('Add Custom Product', () => {
   }) => {
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
 
     const productName = `Fractional Investment ${Date.now()}`;
     await page.getByLabel('Product Name').fill(productName);
@@ -170,7 +170,7 @@ test.describe('Add Custom Product', () => {
   test('should require all fields to be filled', async ({ page }) => {
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
 
     // Try to submit empty form
     await page
@@ -210,7 +210,7 @@ test.describe('Add Custom Product', () => {
   }) => {
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
 
     await expect(
       page.getByText(/compound interest.*A = P\(1 \+ r\/365\)/i),
@@ -225,7 +225,7 @@ test.describe('Add Custom Product', () => {
   }) => {
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
 
     const productName = `Today Investment ${Date.now()}`;
     await page.getByLabel('Product Name').fill(productName);

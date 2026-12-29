@@ -12,7 +12,7 @@ test('persists reinvestment through creation, reload and editing', async ({
   await authenticateTestUser(page);
   await page.goto('http://localhost:3000/dashboard/portfolio');
   await page.getByRole('button', { name: 'Custom Product' }).click();
-  await page.getByRole('tab', { name: 'Custom Product' }).click();
+  await page.getByRole('tab', { name: 'Custom' }).click();
   const checkbox = page.getByRole('checkbox', { name: 'Reinvest interest' });
   await expect(checkbox).toBeChecked();
   await checkbox.focus();

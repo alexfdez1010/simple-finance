@@ -23,6 +23,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { formatMonth } from './chart-dates';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
 
 interface MonthlyWealthData {
@@ -54,7 +55,7 @@ function CustomTooltip({
   return (
     <div className="rounded-md border border-border bg-overlay p-3 shadow-sm">
       <p className="text-xs font-semibold text-foreground mb-1">
-        {payload[0].payload.month}
+        {formatMonth(payload[0].payload.month)}
       </p>
       <p className="text-sm font-semibold tabular-nums">
         {format(payload[0].value)}
@@ -75,12 +76,10 @@ export function MonthlyWealthChart({ data }: MonthlyWealthChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Monthly Wealth Evolution
-          </CardTitle>
+          <CardTitle>Monthly Wealth Evolution</CardTitle>
         </CardHeader>
         <CardContent className="flex h-[250px] items-center justify-center">
-          <p className="text-sm text-muted">
+          <p className="text-sm text-muted-foreground">
             No historical data available yet.
           </p>
         </CardContent>
@@ -89,17 +88,15 @@ export function MonthlyWealthChart({ data }: MonthlyWealthChartProps) {
   }
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
-        <CardTitle className="font-serif text-lg">
-          Monthly Wealth Evolution
-        </CardTitle>
+        <CardTitle>Monthly Wealth Evolution</CardTitle>
         <CardDescription>End-of-month portfolio value</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer
           aria-label="Monthly wealth evolution"
-          className="h-[280px] w-full"
+          className="h-[280px] w-full xl:h-[350px]"
           config={{
             value: { label: 'Total Value', color: 'var(--chart-1)' },
           }}
@@ -116,6 +113,7 @@ export function MonthlyWealthChart({ data }: MonthlyWealthChartProps) {
               />
               <XAxis
                 dataKey="month"
+                tickFormatter={formatMonth}
                 axisLine={false}
                 tickLine={false}
                 tick={{ fontSize: 11 }}
@@ -132,7 +130,8 @@ export function MonthlyWealthChart({ data }: MonthlyWealthChartProps) {
               <Bar
                 isAnimationActive={false}
                 dataKey="value"
-                radius={[6, 6, 0, 0]}
+                radius={[4, 4, 0, 0]}
+                maxBarSize={48}
               >
                 {data.map((_, index) => (
                   <Cell

@@ -24,8 +24,16 @@ const TOOL_NAMES = [
   'update_custom_asset',
   'delete_asset',
   'add_custom_contribution',
+  'add_valuated_asset',
+  'add_valuated_contribution',
+  'add_valuation',
   'update_custom_contribution',
+  'update_valuated_asset',
+  'update_valuated_contribution',
+  'update_valuation',
   'delete_custom_contribution',
+  'delete_valuated_contribution',
+  'delete_valuation',
 ];
 
 function parseToolJson<T>(result: unknown): T {

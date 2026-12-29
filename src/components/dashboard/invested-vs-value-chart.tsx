@@ -24,7 +24,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { Button } from '@/components/ui/button';
+import { RangeSelector } from '@/components/ui/range-selector';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
 
 interface InvestedVsValueChartProps {
@@ -34,7 +34,7 @@ interface InvestedVsValueChartProps {
 
 const chartConfig = {
   value: { label: 'Value', color: 'var(--chart-1)' },
-  invested: { label: 'Invested', color: 'oklch(0.55 0.06 250)' },
+  invested: { label: 'Invested', color: 'var(--muted)' },
 } satisfies ChartConfig;
 
 type DayRange = 30 | 60 | 90;
@@ -75,9 +75,7 @@ export function InvestedVsValueChart({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Invested vs Value
-          </CardTitle>
+          <CardTitle>Invested vs Value</CardTitle>
           <CardDescription>
             No data yet, data appears after the first daily snapshot
           </CardDescription>
@@ -94,33 +92,26 @@ export function InvestedVsValueChart({
   return (
     <Card>
       <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="font-serif text-lg">
-              Invested vs Value
-            </CardTitle>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1.5">
+            <CardTitle>Invested vs Value</CardTitle>
             <CardDescription>
               Cost basis next to portfolio value
             </CardDescription>
           </div>
-          <div className="flex gap-1">
-            {DAY_OPTIONS.map((d) => (
-              <Button
-                key={d}
-                variant={range === d ? 'default' : 'ghost'}
-                size="xs"
-                onClick={() => setRange(d)}
-                disabled={evolution.length < d && d !== 30}
-              >
-                {d}d
-              </Button>
-            ))}
-          </div>
+          <RangeSelector
+            label="Invested and value range"
+            options={DAY_OPTIONS}
+            value={range}
+            unit="d"
+            onChange={setRange}
+            isDisabled={(d) => evolution.length < d && d !== 30}
+          />
         </div>
       </CardHeader>
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="text-xl sm:text-2xl font-bold tabular-nums">
+          <p className="display-number text-2xl font-semibold">
             {format(last.value)}
           </p>
           <p

@@ -24,24 +24,25 @@ interface SkillTabProps {
  */
 export function SkillTab({ serverUrl, mcpJson }: SkillTabProps) {
   return (
-    <section aria-label="Agent skill" className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Card className="finance-card py-0">
-          <Card.Header className="p-5 pb-2">
-            <Card.Title className="font-serif text-xl">
+    <section aria-label="Agent skill" className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <Card className="finance-card gap-0 p-0">
+          <Card.Header className="p-5 pb-2 sm:p-6 sm:pb-2">
+            <Card.Title className="text-[15px] font-semibold tracking-tight">
               Download skill
             </Card.Title>
           </Card.Header>
-          <Card.Content className="flex flex-1 flex-col gap-5 p-5 pt-2">
+          <Card.Content className="flex flex-1 flex-col gap-5 p-5 pt-0 sm:p-6 sm:pt-0">
             <p className="text-sm text-muted-foreground">
-              Add <code>SKILL.md</code> to your agent&apos;s skills directory.
+              Add <code>SKILL.md</code>
+              {' to your agent’s skills directory.'}
             </p>
             <a
               href="/api/skill?kind=skill"
               download
               className={cn(
                 buttonVariants({ size: 'md', variant: 'primary' }),
-                'w-fit',
+                'mt-auto min-h-11 w-fit rounded-xl',
               )}
             >
               <DownloadSimple aria-hidden size={16} />
@@ -50,24 +51,24 @@ export function SkillTab({ serverUrl, mcpJson }: SkillTabProps) {
           </Card.Content>
         </Card>
 
-        <Card className="finance-card py-0">
-          <Card.Header className="p-5 pb-2">
-            <Card.Title className="font-serif text-xl">
+        <Card className="finance-card gap-0 p-0">
+          <Card.Header className="p-5 pb-2 sm:p-6 sm:pb-2">
+            <Card.Title className="text-[15px] font-semibold tracking-tight">
               Register MCP server
             </Card.Title>
           </Card.Header>
-          <Card.Content className="flex flex-1 flex-col gap-5 p-5 pt-2">
+          <Card.Content className="flex flex-1 flex-col gap-5 p-5 pt-0 sm:p-6 sm:pt-0">
             <p className="text-sm text-muted-foreground">
               Add the server URL, then sign in with OAuth and approve access in
               your browser.
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="mt-auto flex flex-wrap items-start gap-2">
               <a
                 href="/api/skill?kind=config"
                 download
                 className={cn(
                   buttonVariants({ size: 'md', variant: 'primary' }),
-                  'w-fit',
+                  'mt-auto min-h-11 w-fit rounded-xl',
                 )}
               >
                 <DownloadSimple aria-hidden size={16} />
@@ -79,13 +80,13 @@ export function SkillTab({ serverUrl, mcpJson }: SkillTabProps) {
         </Card>
       </div>
 
-      <Card className="finance-card py-0">
-        <Card.Header className="p-5 pb-2">
-          <Card.Title className="font-serif text-xl">
+      <Card className="finance-card gap-0 p-0">
+        <Card.Header className="p-5 pb-2 sm:p-6 sm:pb-2">
+          <Card.Title className="text-[15px] font-semibold tracking-tight">
             Connection details
           </Card.Title>
         </Card.Header>
-        <Card.Content className="flex flex-col gap-5 p-5 pt-2">
+        <Card.Content className="flex flex-col gap-5 p-5 pt-0 sm:p-6 sm:pt-0">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-medium text-muted-foreground">
               Server URL
@@ -100,7 +101,7 @@ export function SkillTab({ serverUrl, mcpJson }: SkillTabProps) {
             <span className="text-xs font-medium text-muted-foreground">
               mcp.json
             </span>
-            <pre className="overflow-x-auto rounded-md bg-surface-secondary p-3 text-xs leading-relaxed">
+            <pre className="overflow-x-auto rounded-xl bg-surface-secondary p-4 text-xs leading-relaxed">
               {mcpJson}
             </pre>
           </div>

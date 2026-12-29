@@ -21,7 +21,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { Button } from '@/components/ui/button';
+import { RangeSelector } from '@/components/ui/range-selector';
 import { formatDrawdownTick } from '@/components/dashboard/drawdown-format';
 
 interface DrawdownChartProps {
@@ -29,7 +29,7 @@ interface DrawdownChartProps {
 }
 
 const chartConfig = {
-  drawdown: { label: 'Drawdown', color: 'oklch(0.55 0.20 25)' },
+  drawdown: { label: 'Drawdown', color: 'var(--loss)' },
 } satisfies ChartConfig;
 
 type DayRange = 30 | 60 | 90;
@@ -70,7 +70,7 @@ export function DrawdownChart({ data }: DrawdownChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">Drawdown</CardTitle>
+          <CardTitle>Drawdown</CardTitle>
           <CardDescription>
             No data yet, data appears after the first daily snapshot
           </CardDescription>
@@ -87,32 +87,27 @@ export function DrawdownChart({ data }: DrawdownChartProps) {
   const atPeak = current >= -0.05;
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="font-serif text-lg">Drawdown</CardTitle>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1.5">
+            <CardTitle>Drawdown</CardTitle>
             <CardDescription>% below running peak</CardDescription>
           </div>
-          <div className="flex gap-1">
-            {DAY_OPTIONS.map((d) => (
-              <Button
-                key={d}
-                variant={range === d ? 'default' : 'ghost'}
-                size="xs"
-                onClick={() => setRange(d)}
-                disabled={data.length < d && d !== 30}
-              >
-                {d}d
-              </Button>
-            ))}
-          </div>
+          <RangeSelector
+            label="Drawdown range"
+            options={DAY_OPTIONS}
+            value={range}
+            unit="d"
+            onChange={setRange}
+            isDisabled={(d) => data.length < d && d !== 30}
+          />
         </div>
       </CardHeader>
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${atPeak ? 'text-gain' : 'text-loss'}`}
+            className={`display-number text-2xl font-semibold ${atPeak ? 'text-gain' : 'text-loss'}`}
           >
             {atPeak ? 'At peak' : `${current.toFixed(2)}%`}
           </p>

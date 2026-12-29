@@ -35,17 +35,14 @@ export function WorkspaceNavigation() {
       <Link
         href="/dashboard"
         prefetch={false}
-        className="flex min-h-20 items-center gap-3 px-5 text-foreground lg:min-h-28 lg:px-7"
+        className="flex min-h-16 items-center gap-3 px-4 sm:px-8 text-foreground lg:min-h-24 lg:px-7"
         aria-label="Simple Finance home"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-white">
-          <ChartLineUp aria-hidden size={23} weight="bold" />
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-foreground text-white">
+          <ChartLineUp aria-hidden size={20} weight="bold" />
         </span>
         <span className="text-[17px] font-semibold tracking-[-0.03em]">
           Simple Finance
-          <span className="mt-0.5 block text-[11px] font-normal tracking-normal text-muted-foreground">
-            Portfolio & performance
-          </span>
         </span>
       </Link>
       <nav
@@ -83,7 +80,7 @@ export function WorkspaceNavigation() {
           );
         })}
       </nav>
-      <div className="absolute right-4 top-5 lg:static lg:mt-auto lg:px-6 lg:pb-6 lg:pt-12">
+      <div className="absolute right-2 top-2.5 sm:right-6 lg:static lg:mt-auto lg:px-4 lg:pb-6 lg:pt-12">
         <div className="flex items-center gap-1 lg:flex-col lg:items-stretch">
           <Link
             href="/dashboard/security"
@@ -92,7 +89,12 @@ export function WorkspaceNavigation() {
             aria-current={
               pathname === '/dashboard/security' ? 'page' : undefined
             }
-            className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:bg-default hover:text-foreground lg:justify-start"
+            className={cn(
+              'flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-xl px-2 text-[13px] font-medium lg:justify-start lg:px-4',
+              pathname === '/dashboard/security'
+                ? 'bg-primary/8 text-primary'
+                : 'text-muted-foreground hover:bg-default hover:text-foreground',
+            )}
           >
             <ShieldCheck aria-hidden size={18} />
             <span className="hidden lg:inline">Account security</span>

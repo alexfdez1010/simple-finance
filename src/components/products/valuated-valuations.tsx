@@ -78,7 +78,7 @@ export function ValuatedValuations({
         )}
       </div>
 
-      <ul className="flex flex-col rounded-md bg-surface-secondary">
+      <ul className="flex flex-col overflow-hidden rounded-xl bg-surface-secondary">
         {editor.editing === 'new' && (
           <li className="px-3 py-2">
             <ValuationFormRow
@@ -129,7 +129,7 @@ export function ValuatedValuations({
             </span>
           ) : (
             <span
-              className={`font-mono font-semibold tabular-nums ${
+              className={`font-semibold tabular-nums ${
                 annualReturn >= 0 ? 'text-gain' : 'text-loss'
               }`}
             >

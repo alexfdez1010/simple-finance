@@ -37,11 +37,11 @@ export function FirstMovementFields({
   onChange,
 }: Props) {
   return (
-    <fieldset className="rounded-md bg-surface-secondary p-3">
-      <legend className="px-1 text-xs font-semibold text-foreground">
+    <fieldset className="rounded-xl bg-surface-secondary p-4">
+      <legend className="float-left w-full text-[13px] font-semibold text-foreground">
         First movement ({currency})
       </legend>
-      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="clear-left grid pt-3 grid-cols-1 gap-3 sm:grid-cols-2">
         <Field>
           <FieldLabel htmlFor="custom-investment" className="text-[11px]">
             Amount ({symbol})

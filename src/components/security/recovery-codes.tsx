@@ -24,13 +24,13 @@ export function RecoveryCodes({
         <a
           href={`data:text/plain;charset=utf-8,${encodeURIComponent(['Simple Finance recovery codes', ...codes].join('\n'))}`}
           download="simple-finance-recovery-codes.txt"
-          className="inline-flex min-h-12 items-center rounded-xl bg-foreground px-5 text-sm text-background"
+          className="inline-flex min-h-12 items-center rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Download recovery codes
         </a>
         <button
           onClick={onDone}
-          className="min-h-12 rounded-xl bg-surface-secondary px-5 text-sm"
+          className="min-h-12 rounded-xl bg-surface-secondary px-5 text-sm font-medium"
         >
           I saved these codes
         </button>

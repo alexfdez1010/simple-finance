@@ -1,12 +1,6 @@
-/**
- * Top and bottom performers display component
- * @module components/dashboard/top-performers
- */
-
 'use client';
 
 import { TrendDown, TrendUp } from '@phosphor-icons/react';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
 import type { ProductType } from '@/lib/domain/models/product.types';
@@ -19,88 +13,67 @@ interface PerformerData {
   type: ProductType;
 }
 
-interface TopPerformersProps {
-  performers: PerformerData[];
-}
-
 /**
- * Top and bottom performers ranked by return percentage
- *
- * @param props - Component props with performer data
- * @returns Performers list element
+ * Ranks every holding by percentage return without mutating the supplied data.
+ * @param props - Return percentages and EUR amounts per holding.
+ * @returns A fully visible ranking, read down each column, or an empty state.
  */
-export function TopPerformers({ performers }: TopPerformersProps) {
+export function TopPerformers({ performers }: { performers: PerformerData[] }) {
   const { format } = useDisplayCurrency();
-  const formatSigned = (value: number): string => {
-    const formatted = format(value, { absolute: true });
-    return value >= 0 ? `+${formatted}` : `-${formatted}`;
-  };
-
-  if (performers.length === 0) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-serif text-lg">Top Performers</CardTitle>
-        </CardHeader>
-        <CardContent className="flex h-[200px] items-center justify-center text-sm text-muted">
-          No products yet.
-        </CardContent>
-      </Card>
-    );
-  }
-
   const sorted = [...performers].sort((a, b) => b.returnPct - a.returnPct);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-serif text-lg">
-          Performance Ranking
-        </CardTitle>
+        <CardTitle>Performance Ranking</CardTitle>
       </CardHeader>
-      <CardContent className="flex max-h-[380px] flex-col gap-1 overflow-y-auto">
-        {sorted.map((item, i) => {
-          const isPositive = item.returnPct >= 0;
-          return (
-            <div
-              key={item.name}
-              className="flex items-center gap-3 px-1 py-2.5"
-            >
-              <span className="text-xs font-bold text-muted-foreground w-5 tabular-nums">
-                #{i + 1}
-              </span>
-              {isPositive ? (
-                <TrendUp className="size-4 shrink-0 text-gain" weight="bold" />
-              ) : (
-                <TrendDown
-                  className="size-4 shrink-0 text-loss"
-                  weight="bold"
-                />
-              )}
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">
-                  {item.name}
-                </p>
-                <Badge variant="ghost" className="text-[9px] px-0">
-                  {item.symbol}
-                </Badge>
-              </div>
-              <div className="text-right shrink-0">
-                <p
-                  className={`text-sm font-bold tabular-nums ${isPositive ? 'text-gain' : 'text-loss'}`}
+      <CardContent>
+        {sorted.length === 0 ? (
+          <p className="py-12 text-center text-sm text-muted-foreground">
+            No products yet
+          </p>
+        ) : (
+          <ol className="gap-x-12 md:columns-2">
+            {sorted.map((item, index) => {
+              const positive = item.returnPct >= 0;
+              const Icon = positive ? TrendUp : TrendDown;
+              const tone = positive ? 'text-gain' : 'text-loss';
+              const amount = format(item.returnValue, { absolute: true });
+              return (
+                <li
+                  key={`${item.name}-${index}`}
+                  className="flex break-inside-avoid items-center gap-3 py-2.5"
                 >
-                  {isPositive ? '+' : ''}
-                  {item.returnPct.toFixed(2)}%
-                </p>
-                <p
-                  className={`text-[10px] tabular-nums ${isPositive ? 'text-gain' : 'text-loss'}`}
-                >
-                  {formatSigned(item.returnValue)}
-                </p>
-              </div>
-            </div>
-          );
-        })}
+                  <span className="w-5 text-xs tabular-nums text-muted-foreground">
+                    {index + 1}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className="block truncate text-sm font-medium"
+                      title={item.name}
+                    >
+                      {item.name}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                      {item.symbol}
+                    </span>
+                  </span>
+                  <span className={`text-right tabular-nums ${tone}`}>
+                    <span className="flex items-center justify-end gap-1.5 text-sm font-semibold">
+                      <Icon aria-hidden size={14} weight="bold" />
+                      {positive ? '+' : ''}
+                      {item.returnPct.toFixed(2)}%
+                    </span>
+                    <span className="mt-0.5 block text-xs">
+                      {item.returnValue >= 0 ? '+' : '-'}
+                      {amount}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </CardContent>
     </Card>
   );

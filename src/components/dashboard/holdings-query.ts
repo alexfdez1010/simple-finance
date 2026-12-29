@@ -44,3 +44,21 @@ export function queryHoldings(
       return b.currentValueEur - a.currentValueEur;
     });
 }
+
+/**
+ * Calculates a holding's weight in the complete portfolio, independent of active filters.
+ * @param valueEur - Current EUR value of one holding.
+ * @param holdings - Every portfolio holding, including those hidden by search.
+ * @returns A 0–100 percentage, or null when signed or zero totals make shares meaningless.
+ */
+export function portfolioShare(
+  valueEur: number,
+  holdings: readonly Pick<ProductWithValue, 'currentValueEur'>[],
+): number | null {
+  if (holdings.some((holding) => !(holding.currentValueEur >= 0))) return null;
+  const total = holdings.reduce(
+    (sum, holding) => sum + holding.currentValueEur,
+    0,
+  );
+  return total > 0 ? (valueEur / total) * 100 : null;
+}

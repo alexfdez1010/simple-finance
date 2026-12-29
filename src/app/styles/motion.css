@@ -31,18 +31,7 @@
     transition: transform var(--duration-panel) var(--ease-finance);
   }
 
-  .holding-card {
-    transition:
-      transform var(--duration-panel) var(--ease-finance),
-      box-shadow var(--duration-panel) ease;
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .holding-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgb(25 36 60 / 0.07);
-    }
-
     .navigation-link:hover .navigation-icon {
       transform: translateY(-1px);
     }
@@ -95,7 +84,6 @@
   }
 
   .lift:hover,
-  .holding-card:hover,
   .navigation-link:hover .navigation-icon {
     transform: none;
   }

@@ -63,7 +63,7 @@ export default function ConsentPage() {
         <button
           disabled={!clientName || busy || Boolean(error)}
           onClick={() => decide(true)}
-          className="min-h-12 rounded-xl bg-foreground px-6 text-background disabled:opacity-50"
+          className="min-h-12 rounded-xl bg-primary px-6 text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
         >
           Allow access
         </button>

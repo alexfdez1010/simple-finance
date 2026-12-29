@@ -82,7 +82,6 @@ export function HoldingsWorkspace({
     <CurrencyWorkspace
       rates={rates}
       title="Your holdings"
-      description="Manage positions, contributions, and individual investment history"
       actions={
         <div className="flex flex-wrap gap-2">
           <Button
@@ -96,7 +95,7 @@ export function HoldingsWorkspace({
           <Button
             size="sm"
             variant="outline"
-            className="min-h-11"
+            className="min-h-11 bg-card"
             onPress={() => showDialog({ kind: 'add', source: 'custom' })}
           >
             <Plus aria-hidden size={16} />
@@ -105,7 +104,7 @@ export function HoldingsWorkspace({
           <Button
             size="sm"
             variant="outline"
-            className="min-h-11"
+            className="min-h-11 bg-card"
             onPress={() => showDialog({ kind: 'add', source: 'valuated' })}
           >
             <Plus aria-hidden size={16} />
@@ -114,7 +113,6 @@ export function HoldingsWorkspace({
         </div>
       }
     >
-      <BackupControls />
       <ProductsPanel
         products={products}
         showHeading={false}
@@ -123,6 +121,7 @@ export function HoldingsWorkspace({
         onDeleteProduct={(product) => showDialog({ kind: 'delete', product })}
         onViewProduct={(product) => showDialog({ kind: 'history', product })}
       />
+      <BackupControls />
       {dialog?.kind === 'add' && (
         <AddProductDialog
           key={session}

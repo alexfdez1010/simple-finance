@@ -26,7 +26,6 @@ export default async function DashboardPage() {
     <CurrencyWorkspace
       rates={data.rates}
       title="Portfolio Overview"
-      description="Your balance, performance, and positions at a glance"
       actions={
         <Link
           href="/dashboard/portfolio"
@@ -43,21 +42,23 @@ export default async function DashboardPage() {
       }
     >
       <PortfolioStats {...data.stats} />
-      <RunwaySummary
-        products={data.products.map(
-          ({ currentValueEur, expectedAnnualReturn, simpleInterest }) => ({
-            currentValueEur,
-            expectedAnnualReturn,
-            simpleInterest,
-          }),
-        )}
-        settings={runwaySettings}
-      />
       <div className="grid items-stretch gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <PortfolioEvolutionChart data={data.evolutionData} />
         <AllocationByCategoryChart data={data.allocationData} />
       </div>
-      <HoldingsPreview products={data.products} />
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <HoldingsPreview products={data.products} />
+        <RunwaySummary
+          products={data.products.map(
+            ({ currentValueEur, expectedAnnualReturn, simpleInterest }) => ({
+              currentValueEur,
+              expectedAnnualReturn,
+              simpleInterest,
+            }),
+          )}
+          settings={runwaySettings}
+        />
+      </div>
       <PortfolioInsights holdings={data.products} />
       <Link
         href="/dashboard/analytics"

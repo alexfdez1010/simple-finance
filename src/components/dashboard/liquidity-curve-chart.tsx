@@ -48,9 +48,7 @@ export function LiquidityCurveChart({ data }: LiquidityCurveChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Cash Availability
-          </CardTitle>
+          <CardTitle>Cash Availability</CardTitle>
           <CardDescription>
             Add a product to see how fast you can raise cash
           </CardDescription>
@@ -66,14 +64,14 @@ export function LiquidityCurveChart({ data }: LiquidityCurveChartProps) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="font-serif text-lg">Cash Availability</CardTitle>
+        <CardTitle>Cash Availability</CardTitle>
         <CardDescription>
           Cumulative cash you can raise by liquidity horizon
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="text-xl sm:text-2xl font-bold tabular-nums">
+          <p className="display-number text-2xl font-semibold">
             {format(instant)}{' '}
             <span className="text-muted-foreground text-sm font-medium">
               today

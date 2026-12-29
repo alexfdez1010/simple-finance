@@ -13,12 +13,8 @@ export const revalidate = 60;
 export default async function AllocationPage() {
   const data = await loadAllocationPage();
   return (
-    <CurrencyWorkspace
-      rates={data.rates}
-      title="Portfolio allocation"
-      description="See where your capital is invested, by position, asset class, and currency"
-    >
-      <div className="grid items-start gap-5 xl:grid-cols-2">
+    <CurrencyWorkspace rates={data.rates} title="Portfolio allocation">
+      <div className="grid gap-5 xl:grid-cols-2">
         <PortfolioAllocationChart data={data.allocationData} />
         <AllocationByCategoryChart data={data.categoryAllocation} />
       </div>

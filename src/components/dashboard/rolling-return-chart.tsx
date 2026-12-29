@@ -24,7 +24,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { Button } from '@/components/ui/button';
+import { RangeSelector } from '@/components/ui/range-selector';
 
 interface RollingReturnChartProps {
   data: Array<{ date: string; value: number }>;
@@ -73,7 +73,7 @@ export function RollingReturnChart({ data }: RollingReturnChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">Rolling Return</CardTitle>
+          <CardTitle>Rolling Return</CardTitle>
           <CardDescription>
             Needs more daily snapshots than the selected window
           </CardDescription>
@@ -94,32 +94,27 @@ export function RollingReturnChart({ data }: RollingReturnChartProps) {
   const positive = last >= 0;
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="font-serif text-lg">Rolling Return</CardTitle>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1.5">
+            <CardTitle>Rolling Return</CardTitle>
             <CardDescription>Trailing {window}-day % return</CardDescription>
           </div>
-          <div className="flex gap-1">
-            {WINDOW_OPTIONS.map((w) => (
-              <Button
-                key={w}
-                variant={window === w ? 'default' : 'ghost'}
-                size="xs"
-                onClick={() => setWindow(w)}
-                disabled={data.length <= w}
-              >
-                {w}d
-              </Button>
-            ))}
-          </div>
+          <RangeSelector
+            label="Rolling return window"
+            options={WINDOW_OPTIONS}
+            value={window}
+            unit="d"
+            onChange={setWindow}
+            isDisabled={(w) => data.length <= w}
+          />
         </div>
       </CardHeader>
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${positive ? 'text-gain' : 'text-loss'}`}
+            className={`display-number text-2xl font-semibold ${positive ? 'text-gain' : 'text-loss'}`}
           >
             {positive ? '+' : ''}
             {last.toFixed(2)}%

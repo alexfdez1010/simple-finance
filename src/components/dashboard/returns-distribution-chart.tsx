@@ -32,8 +32,8 @@ const chartConfig = {
   count: { label: 'Days', color: 'var(--chart-1)' },
 } satisfies ChartConfig;
 
-const GAIN_COLOR = 'oklch(0.55 0.17 155)';
-const LOSS_COLOR = 'oklch(0.55 0.20 25)';
+const GAIN_COLOR = 'var(--gain)';
+const LOSS_COLOR = 'var(--loss)';
 /**
  * Histogram of daily percent returns with tail-risk metrics.
  *
@@ -52,9 +52,7 @@ export function ReturnsDistributionChart({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Returns Distribution
-          </CardTitle>
+          <CardTitle>Returns Distribution</CardTitle>
           <CardDescription>
             Needs at least 5 daily snapshots to build a distribution
           </CardDescription>
@@ -64,11 +62,9 @@ export function ReturnsDistributionChart({
   }
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader className="pb-2">
-        <CardTitle className="font-serif text-lg">
-          Returns Distribution
-        </CardTitle>
+        <CardTitle>Returns Distribution</CardTitle>
         <CardDescription>
           Shape of daily % returns on a symlog scale
         </CardDescription>
@@ -76,7 +72,7 @@ export function ReturnsDistributionChart({
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${hitRate >= 50 ? 'text-gain' : 'text-loss'}`}
+            className={`display-number text-2xl font-semibold ${hitRate >= 50 ? 'text-gain' : 'text-loss'}`}
           >
             {hitRate.toFixed(0)}% hit-rate
           </p>
@@ -86,7 +82,7 @@ export function ReturnsDistributionChart({
             <span className="text-loss">{var5.toFixed(2)}%</span> · n={sample}
           </span>
         </div>
-        <ChartContainer config={chartConfig} className="h-[220px] w-full">
+        <ChartContainer config={chartConfig} className="h-[200px] w-full">
           <BarChart data={bins} margin={{ left: 4, right: 4 }}>
             <CartesianGrid vertical={false} strokeOpacity={0.3} />
             <XAxis

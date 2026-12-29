@@ -40,6 +40,11 @@
     outline-offset: 3px;
   }
 
+  code,
+  pre {
+    font-family: var(--font-geist-mono), monospace;
+  }
+
   a {
     text-underline-offset: 0.2em;
   }

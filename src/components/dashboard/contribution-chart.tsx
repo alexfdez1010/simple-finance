@@ -1,21 +1,5 @@
-/**
- * Contribution-to-return chart: absolute P&L per product (diverging bars).
- * Complements TopPerformers (ranked by %) by showing €-impact on total return.
- * @module components/dashboard/contribution-chart
- */
-
 'use client';
 
-import { useMemo } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ReferenceLine,
-  XAxis,
-  YAxis,
-} from 'recharts';
 import {
   Card,
   CardContent,
@@ -23,136 +7,86 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from '@/components/ui/chart';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
+import { contributionScale } from './contribution-scale';
 
 interface ContributionItem {
   name: string;
   returnValue: number;
 }
 
-interface ContributionChartProps {
-  data: ContributionItem[];
-}
-
-const chartConfig = {
-  returnValue: { label: 'Contribution', color: 'var(--chart-1)' },
-} satisfies ChartConfig;
-
-const GAIN_COLOR = 'oklch(0.55 0.17 155)';
-const LOSS_COLOR = 'oklch(0.55 0.20 25)';
-
 /**
- * Diverging horizontal bar chart of absolute P&L per product.
- *
- * @param props - Component props with per-product return values (EUR)
- * @returns Chart element
+ * Compares each holding's monetary gain or loss around a shared zero line.
+ * @param props - Per-product EUR returns; zero results are omitted and input is not mutated.
+ * @returns Up to ten directly labelled diverging bars and their net amount.
+ * Full names stay available on narrow screens, where bars move below their label.
  */
-export function ContributionChart({ data }: ContributionChartProps) {
+export function ContributionChart({ data }: { data: ContributionItem[] }) {
   const { format } = useDisplayCurrency();
-
-  const sorted = useMemo(
-    () =>
-      [...data]
-        .filter((d) => d.returnValue !== 0)
-        .sort((a, b) => Math.abs(b.returnValue) - Math.abs(a.returnValue))
-        .slice(0, 10),
-    [data],
-  );
-
-  if (sorted.length === 0) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Contribution to Return
-          </CardTitle>
-          <CardDescription>
-            No gains or losses yet, add products with returns
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    );
-  }
-
-  const net = sorted.reduce((s, d) => s + d.returnValue, 0);
-  const gainers = sorted.filter((d) => d.returnValue > 0).length;
-  const losers = sorted.filter((d) => d.returnValue < 0).length;
+  const sorted = data
+    .filter((item) => item.returnValue !== 0)
+    .sort((a, b) => Math.abs(b.returnValue) - Math.abs(a.returnValue))
+    .slice(0, 10);
+  const net = sorted.reduce((sum, item) => sum + item.returnValue, 0);
+  const scale = contributionScale(sorted.map((item) => item.returnValue));
+  /** Adds an explicit gain sign; losses already include theirs. */
+  const signed = (value: number) => `${value > 0 ? '+' : ''}${format(value)}`;
 
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="font-serif text-lg">
-          Contribution to Return
-        </CardTitle>
-        <CardDescription>Absolute P&amp;L per product</CardDescription>
+      <CardHeader>
+        <CardTitle>Contribution to Return</CardTitle>
+        <CardDescription>
+          {sorted.length
+            ? 'Gain or loss per product'
+            : 'No gains or losses yet, add products with returns'}
+        </CardDescription>
       </CardHeader>
-      <CardContent>
-        <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      {sorted.length > 0 && (
+        <CardContent>
           <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${net >= 0 ? 'text-gain' : 'text-loss'}`}
+            className={`display-number mb-5 text-2xl font-semibold ${net >= 0 ? 'text-gain' : 'text-loss'}`}
           >
-            {net >= 0 ? '+' : ''}
-            {format(net)}
+            {signed(net)}
           </p>
-          <div className="flex gap-3 text-xs font-medium">
-            <span className="text-gain">{gainers} gainers</span>
-            <span className="text-loss">{losers} losers</span>
-          </div>
-        </div>
-        <ChartContainer config={chartConfig} className="h-[260px] w-full">
-          <BarChart
-            data={sorted}
-            layout="vertical"
-            margin={{ left: 4, right: 12, top: 4, bottom: 4 }}
-          >
-            <CartesianGrid horizontal={false} strokeOpacity={0.3} />
-            <XAxis
-              type="number"
-              tickLine={false}
-              axisLine={false}
-              tickFormatter={(v) => format(Number(v), { compact: true })}
-              tick={{ fontSize: 11 }}
-            />
-            <YAxis
-              type="category"
-              dataKey="name"
-              tickLine={false}
-              axisLine={false}
-              width={100}
-              tick={{ fontSize: 11 }}
-              tickFormatter={(v: string) =>
-                v.length > 14 ? `${v.slice(0, 13)}…` : v
-              }
-            />
-            <ReferenceLine x={0} stroke="var(--border)" />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  formatter={(v) => {
-                    const n = Number(v);
-                    const prefix = n >= 0 ? '+' : '';
-                    return [`${prefix}${format(n)}`, 'P&L'];
-                  }}
-                />
-              }
-            />
-            <Bar isAnimationActive={false} dataKey="returnValue" radius={4}>
-              {sorted.map((entry, i) => (
-                <Cell
-                  key={`cell-${i}`}
-                  fill={entry.returnValue >= 0 ? GAIN_COLOR : LOSS_COLOR}
-                />
-              ))}
-            </Bar>
-          </BarChart>
-        </ChartContainer>
-      </CardContent>
+          <ol aria-label="Contribution by product" className="space-y-4">
+            {sorted.map((item, index) => {
+              const bar = scale.bar(item.returnValue);
+              return (
+                <li
+                  key={`${item.name}-${index}`}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 text-[13px] md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_8.5rem]"
+                >
+                  <span className="truncate" title={item.name}>
+                    {item.name}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="relative col-span-2 row-start-2 h-2 md:col-span-1 md:col-start-2 md:row-start-1 md:h-5"
+                  >
+                    <span
+                      className={`absolute inset-y-0 rounded-sm ${item.returnValue > 0 ? 'bg-gain' : 'bg-loss'}`}
+                      style={{
+                        left: `${bar.start}%`,
+                        width: `max(2px, ${bar.width}%)`,
+                      }}
+                    />
+                    <span
+                      className="absolute -inset-y-1 w-px bg-(--border-secondary)"
+                      style={{ left: `${scale.zero}%` }}
+                    />
+                  </span>
+                  <span
+                    className={`text-right font-medium tabular-nums md:col-start-3 ${item.returnValue > 0 ? 'text-gain' : 'text-loss'}`}
+                  >
+                    {signed(item.returnValue)}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </CardContent>
+      )}
     </Card>
   );
 }

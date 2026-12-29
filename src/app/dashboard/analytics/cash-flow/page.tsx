@@ -11,11 +11,7 @@ export const revalidate = 60;
 export default async function CashFlowPage() {
   const data = await loadCashFlowPage();
   return (
-    <CurrencyWorkspace
-      rates={data.rates}
-      title="Cash flow & liquidity"
-      description="Review your deposits and withdrawals, and when your investments can become cash"
-    >
+    <CurrencyWorkspace rates={data.rates} title="Cash flow & liquidity">
       <MonthlyContributionsChart data={data.monthlyContributions} />
       <LiquidityCurveChart data={data.liquidityCurve} />
     </CurrencyWorkspace>

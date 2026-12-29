@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { PortfolioEvolutionPlot } from './portfolio-evolution-plot';
-import { Button } from '@/components/ui/button';
+import { RangeSelector } from '@/components/ui/range-selector';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
 
 interface PortfolioEvolutionChartProps {
@@ -75,27 +75,20 @@ export function PortfolioEvolutionChart({
     <Card className="h-full">
       <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <div className="space-y-1.5">
             <CardTitle>Portfolio Evolution</CardTitle>
             <CardDescription>
               Latest {filteredData.length} snapshots, including cash flows
             </CardDescription>
           </div>
-          <div className="flex gap-0.5 rounded-xl bg-default/70 p-1">
-            {DAY_OPTIONS.map((d) => (
-              <Button
-                key={d}
-                variant="ghost"
-                size="xs"
-                className={`min-h-9 px-3 ${range === d ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}
-                aria-pressed={range === d}
-                onClick={() => setRange(d)}
-                disabled={data.length < d && d !== 30}
-              >
-                {d} pts
-              </Button>
-            ))}
-          </div>
+          <RangeSelector
+            label="Portfolio evolution range"
+            options={DAY_OPTIONS}
+            value={range}
+            unit=" pts"
+            onChange={setRange}
+            isDisabled={(d) => data.length < d && d !== 30}
+          />
         </div>
       </CardHeader>
       <CardContent>

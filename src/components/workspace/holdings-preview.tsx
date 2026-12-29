@@ -21,7 +21,10 @@ export function HoldingsPreview({
 }) {
   const { format } = useDisplayCurrency();
   return (
-    <section aria-labelledby="largest-holdings-title" className="finance-card">
+    <section
+      aria-labelledby="largest-holdings-title"
+      className="finance-card pb-3"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 sm:px-6">
         <h2
           id="largest-holdings-title"
@@ -51,7 +54,7 @@ export function HoldingsPreview({
             <tr>
               <th
                 scope="col"
-                className="w-[40%] px-3 py-3 sm:px-5 text-left font-medium"
+                className="w-[44%] px-3 py-2.5 sm:px-6 text-left font-medium"
               >
                 Holding
               </th>
@@ -60,7 +63,7 @@ export function HoldingsPreview({
               </th>
               <th
                 scope="col"
-                className="px-3 py-3 sm:px-5 text-right font-medium"
+                className="px-3 py-2.5 sm:px-6 text-right font-medium"
               >
                 Gain / loss
               </th>
@@ -76,7 +79,7 @@ export function HoldingsPreview({
                 >
                   <th
                     scope="row"
-                    className="px-3 py-4 sm:px-5 text-left font-medium [overflow-wrap:anywhere]"
+                    className="px-3 py-3 sm:px-6 text-left font-medium [overflow-wrap:anywhere]"
                   >
                     <span className="flex items-center gap-3">
                       <span className="hidden sm:block">
@@ -90,7 +93,7 @@ export function HoldingsPreview({
                       </span>
                     </span>
                   </th>
-                  <td className="px-3 py-4 text-right tabular-nums [overflow-wrap:anywhere]">
+                  <td className="px-3 py-3 text-right tabular-nums [overflow-wrap:anywhere]">
                     <span className="sm:hidden">
                       {format(product.currentValueEur, { compact: true })}
                     </span>
@@ -99,7 +102,7 @@ export function HoldingsPreview({
                     </span>
                   </td>
                   <td
-                    className={`px-3 py-4 sm:px-5 text-right tabular-nums [overflow-wrap:anywhere] ${gain >= 0 ? 'text-gain' : 'text-loss'}`}
+                    className={`px-3 py-3 sm:px-6 text-right tabular-nums [overflow-wrap:anywhere] ${gain >= 0 ? 'text-gain' : 'text-loss'}`}
                   >
                     {gain > 0 ? '+' : ''}
                     <span className="sm:hidden">

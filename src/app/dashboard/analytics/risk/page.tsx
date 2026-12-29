@@ -14,16 +14,12 @@ export const revalidate = 60;
 export default async function RiskPage() {
   const data = await loadRiskPage();
   return (
-    <CurrencyWorkspace
-      rates={data.rates}
-      title="Risk & daily changes"
-      description="Inspect changes in recorded portfolio values and how they vary over time"
-    >
-      <div className="grid items-start gap-5 xl:grid-cols-2">
+    <CurrencyWorkspace rates={data.rates} title="Risk & daily changes">
+      <div className="grid gap-5 xl:grid-cols-2">
         <DailyChangesChart data={data.dailyChanges} />
         <RollingReturnChart data={data.evolutionData} />
       </div>
-      <div className="grid items-start gap-5 xl:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <DrawdownChart data={data.evolutionData} />
         <ReturnsDistributionChart data={data.evolutionData} />
       </div>

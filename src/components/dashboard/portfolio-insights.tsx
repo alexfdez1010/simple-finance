@@ -1,13 +1,7 @@
 'use client';
 
 import { ChartDonut, Drop, Target, TrendUp } from '@phosphor-icons/react';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useDisplayCurrency } from './display-currency-context';
 import {
   computePortfolioInsights,
@@ -64,9 +58,6 @@ export function PortfolioInsights({
     <Card aria-label="Portfolio insights">
       <CardHeader className="gap-1 pb-5">
         <CardTitle>Beyond the balance</CardTitle>
-        <CardDescription>
-          A closer look at how your portfolio is positioned
-        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -76,7 +67,7 @@ export function PortfolioInsights({
                 <Icon size={17} aria-hidden weight="duotone" />
                 <h3 className="text-xs font-medium">{label}</h3>
               </div>
-              <p className="display-number text-3xl font-semibold">{value}</p>
+              <p className="display-number text-2xl font-semibold">{value}</p>
               <progress
                 aria-label={label}
                 aria-hidden={progress === null}

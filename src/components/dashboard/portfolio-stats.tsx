@@ -2,6 +2,7 @@
 
 import { ArrowDownRight, ArrowUpRight, Wallet } from '@phosphor-icons/react';
 import { ProfitRateDisplay } from './profit-rate-display';
+import { formatSnapshotDate } from './chart-dates';
 import { useDisplayCurrency } from './display-currency-context';
 import type { ProfitRates } from '@/lib/domain/services/profit-rate-calculator';
 
@@ -43,14 +44,18 @@ export function PortfolioStats({
     },
     {
       label: 'Return',
-      value: format(totalReturn),
+      value: `${totalReturn > 0 ? '+' : ''}${format(totalReturn)}`,
       detail: `${totalReturnPercentage >= 0 ? '+' : ''}${totalReturnPercentage.toFixed(2)}% on invested capital`,
       tone: positive ? 'text-gain' : 'text-loss',
     },
     {
       label: 'Latest change',
-      value: latestChangeDate ? format(dailyChange) : '—',
-      detail: latestChangeDate ?? 'Awaiting snapshots',
+      value: latestChangeDate
+        ? `${dailyChange > 0 ? '+' : ''}${format(dailyChange)}`
+        : '—',
+      detail: latestChangeDate
+        ? formatSnapshotDate(latestChangeDate)
+        : 'Awaiting snapshots',
       tone: latestChangeDate
         ? dailyChange >= 0
           ? 'text-gain'
@@ -83,8 +88,7 @@ export function PortfolioStats({
         >
           {format(totalValue)}
         </p>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-white/65">Current portfolio valuation</p>
+        <div>
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium tabular-nums ${positive ? 'bg-[#253e38] text-[#93e2b2]' : 'bg-[#4a303a] text-[#ffb5bc]'}`}
           >
@@ -124,7 +128,7 @@ export function PortfolioStats({
           className="mt-6 rounded-xl bg-surface-secondary/70 p-4"
         >
           <ProfitRateDisplay profitRates={profitRates} />
-          <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
             Based on available return assumptions, not guaranteed returns.
           </p>
         </div>

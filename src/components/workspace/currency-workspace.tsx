@@ -21,7 +21,7 @@ export function CurrencyWorkspace({
 }: {
   rates: Record<DisplayCurrency, number>;
   title: string;
-  description: string;
+  description?: string;
   actions?: ReactNode;
   children: ReactNode;
 }) {

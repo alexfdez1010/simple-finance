@@ -8,6 +8,7 @@ import { ProductCard } from '@/components/products/product-card';
 import { PortfolioArtwork } from '@/components/visuals/portfolio-artwork';
 import { HoldingsToolbar } from './holdings-toolbar';
 import {
+  portfolioShare,
   queryHoldings,
   type HoldingsSort,
   type HoldingsTypeFilter,
@@ -46,7 +47,7 @@ export function ProductsPanel({
   const filtered = queryHoldings(products, query, sort, typeFilter);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {showHeading && (
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -90,9 +91,6 @@ export function ProductsPanel({
               <Plus aria-hidden size={16} weight="bold" />
               Add Product
             </Button>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Market assets and custom investments, in one place
-            </p>
           </Card.Content>
         </Card>
       ) : (
@@ -108,7 +106,7 @@ export function ProductsPanel({
           <p
             role="status"
             aria-atomic="true"
-            className="flex items-center gap-2 text-xs font-medium text-muted-foreground"
+            className="px-1 text-xs font-medium text-muted-foreground"
           >
             {filtered.length} of {products.length} holdings
             {filtered.length === 0 ? ' · No matching holdings' : ''}
@@ -139,23 +137,26 @@ export function ProductsPanel({
               </Card.Content>
             </Card>
           ) : (
-            <section
-              aria-label="Products"
-              className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3"
-            >
-              {filtered.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  currentValue={product.currentValue}
-                  currentValueEur={product.currentValueEur}
-                  investedEur={product.investedEur}
-                  expectedAnnualReturn={product.expectedAnnualReturn}
-                  onEdit={onEditProduct}
-                  onDelete={onDeleteProduct}
-                  onView={onViewProduct}
-                />
-              ))}
+            <section aria-label="Products" className="@container">
+              <div className="space-y-3 @5xl:space-y-1 @5xl:rounded-2xl @5xl:bg-card @5xl:p-2 @5xl:shadow-(--surface-shadow)">
+                {filtered.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    currentValue={product.currentValue}
+                    currentValueEur={product.currentValueEur}
+                    investedEur={product.investedEur}
+                    expectedAnnualReturn={product.expectedAnnualReturn}
+                    portfolioShare={portfolioShare(
+                      product.currentValueEur,
+                      products,
+                    )}
+                    onEdit={onEditProduct}
+                    onDelete={onDeleteProduct}
+                    onView={onViewProduct}
+                  />
+                ))}
+              </div>
             </section>
           )}
         </>

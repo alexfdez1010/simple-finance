@@ -16,21 +16,17 @@ export const revalidate = 60;
 export default async function GrowthPage() {
   const data = await loadGrowthPage();
   return (
-    <CurrencyWorkspace
-      rates={data.rates}
-      title="Portfolio analytics"
-      description="Follow your growth and distinguish investment gains from contributed capital"
-    >
+    <CurrencyWorkspace rates={data.rates} title="Portfolio analytics">
       <PortfolioEvolutionChart data={data.evolutionData} />
-      <MonthlyInvestmentGainsChart data={data.monthlyInvestmentGains} />
-      <MonthlyWealthChart data={data.monthlyWealthData} />
-      <div className="grid items-start gap-5 xl:grid-cols-2">
-        <TopPerformers performers={data.performersData} />
-        <InvestedVsValueChart
-          evolution={data.evolutionData}
-          invested={data.investedSeries}
-        />
+      <div className="grid gap-5 xl:grid-cols-2">
+        <MonthlyInvestmentGainsChart data={data.monthlyInvestmentGains} />
+        <MonthlyWealthChart data={data.monthlyWealthData} />
       </div>
+      <InvestedVsValueChart
+        evolution={data.evolutionData}
+        invested={data.investedSeries}
+      />
+      <TopPerformers performers={data.performersData} />
     </CurrencyWorkspace>
   );
 }

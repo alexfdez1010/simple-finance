@@ -1,4 +1,5 @@
 'use client';
+import { ShieldCheck, ShieldSlash } from '@phosphor-icons/react';
 import { AuthenticatorEnrollment } from './authenticator-enrollment';
 import { RecoveryCodes } from './recovery-codes';
 import { useTwoFactorSettings } from './use-two-factor-settings';
@@ -26,12 +27,21 @@ export function SecuritySettings({ enabled }: { enabled: boolean }) {
   return (
     <section
       aria-label="Two-factor authentication"
-      className="max-w-2xl space-y-6 rounded-2xl bg-card p-5 sm:p-8"
+      className="finance-card space-y-6 p-5 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">Authenticator app</h2>
-        <span className="rounded-lg bg-surface-secondary px-3 py-1 text-sm">
-          {settings.enabled ? 'Enabled' : 'Not enabled'}
+        <h2 className="text-lg font-semibold tracking-tight">
+          Authenticator app
+        </h2>
+        <span
+          className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${settings.enabled ? 'bg-gain/10 text-gain' : 'bg-surface-secondary text-muted-foreground'}`}
+        >
+          {settings.enabled ? (
+            <ShieldCheck aria-hidden size={16} weight="fill" />
+          ) : (
+            <ShieldSlash aria-hidden size={16} />
+          )}
+          <span>{settings.enabled ? 'Enabled' : 'Not enabled'}</span>
         </span>
       </div>
       {settings.error && (
@@ -56,7 +66,7 @@ export function SecuritySettings({ enabled }: { enabled: boolean }) {
           <p className="text-sm text-muted-foreground">
             {settings.enabled
               ? 'Your password and an authenticator code are required when signing in.'
-              : 'Optionally require a code from your authenticator app when signing in.'}
+              : 'Require a code from your authenticator app when signing in.'}
           </p>
           <form onSubmit={submit} className="space-y-5">
             <label className="grid max-w-sm gap-2 text-sm font-medium">
@@ -77,14 +87,14 @@ export function SecuritySettings({ enabled }: { enabled: boolean }) {
                   <button
                     value="regenerate"
                     disabled={settings.busy}
-                    className="min-h-12 rounded-xl bg-foreground px-5 text-sm text-background disabled:opacity-50"
+                    className="min-h-12 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
                   >
                     Generate recovery codes
                   </button>
                   <button
                     value="disable"
                     disabled={settings.busy}
-                    className="min-h-12 rounded-xl bg-surface-secondary px-5 text-sm text-danger disabled:opacity-50"
+                    className="min-h-12 rounded-xl bg-surface-secondary px-5 text-sm font-medium text-danger disabled:opacity-50"
                   >
                     Disable 2FA
                   </button>
@@ -92,7 +102,7 @@ export function SecuritySettings({ enabled }: { enabled: boolean }) {
               ) : (
                 <button
                   disabled={settings.busy}
-                  className="min-h-12 rounded-xl bg-foreground px-5 text-sm text-background disabled:opacity-50"
+                  className="min-h-12 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
                 >
                   {settings.busy ? 'Starting setup…' : 'Set up authenticator'}
                 </button>

@@ -34,12 +34,21 @@ export function ProjectionChart({
   return (
     <section className="finance-card p-5 sm:p-6" aria-label={title}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h3 className="text-[15px] font-semibold tracking-tight">{title}</h3>
         {target && (
           <div className="flex flex-wrap gap-4 text-xs">
-            <span className="font-medium text-primary">Projected wealth</span>
+            <span className="flex items-center gap-2 text-muted-foreground">
+              <span aria-hidden className="h-0.5 w-4 rounded-full bg-chart-1" />
+              Projected wealth
+            </span>
             {hasTarget && (
-              <span className="font-medium text-[#946b16]">FIRE target</span>
+              <span className="flex items-center gap-2 text-muted-foreground">
+                <span
+                  aria-hidden
+                  className="w-4 border-t-2 border-dashed border-chart-3"
+                />
+                FIRE target
+              </span>
             )}
           </div>
         )}
@@ -76,7 +85,7 @@ export function ProjectionChart({
           />
           <YAxis
             tickFormatter={(value: number) => format(value, { compact: true })}
-            width={75}
+            width={88}
             axisLine={false}
             tickLine={false}
           />

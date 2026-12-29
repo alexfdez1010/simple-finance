@@ -54,6 +54,8 @@ const PERIOD_ORDER: ProfitPeriod[] = ['daily', 'weekly', 'monthly', 'annual'];
 
 interface ProfitRateDisplayProps {
   profitRates: ProfitRates | null;
+  /** Aligns with dense holding rows by reducing the amount size. */
+  compact?: boolean;
 }
 
 /**
@@ -64,7 +66,10 @@ interface ProfitRateDisplayProps {
  * @returns Currency-aware amount and percentage, or an explicit missing state.
  * Only the local period changes; zero and negative projections remain visible.
  */
-export function ProfitRateDisplay({ profitRates }: ProfitRateDisplayProps) {
+export function ProfitRateDisplay({
+  profitRates,
+  compact = false,
+}: ProfitRateDisplayProps) {
   const { currency, format } = useDisplayCurrency();
   const [currentPeriod, setCurrentPeriod] = useState<ProfitPeriod>('daily');
 
@@ -83,8 +88,8 @@ export function ProfitRateDisplay({ profitRates }: ProfitRateDisplayProps) {
   const signedValue = value >= 0 ? `+${absoluteValue}` : `-${absoluteValue}`;
 
   return (
-    <div className="flex min-w-0 flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-x-3">
+    <div className={`flex min-w-0 flex-col ${compact ? '' : 'gap-1'}`}>
+      <div className="flex items-center justify-between gap-x-1">
         <p className="text-xs font-medium text-muted-foreground">
           Estimated {config.label.toLowerCase()} profit
         </p>
@@ -92,7 +97,7 @@ export function ProfitRateDisplay({ profitRates }: ProfitRateDisplayProps) {
           onPress={handleCycle}
           size="sm"
           variant="ghost"
-          className="group min-h-11 shrink-0"
+          className={`group min-h-11 shrink-0 ${compact ? '-my-1.5 px-2 text-xs text-muted-foreground' : ''}`}
           aria-label={`Show ${config.next.toLowerCase()} profit`}
         >
           {config.next}
@@ -114,14 +119,14 @@ export function ProfitRateDisplay({ profitRates }: ProfitRateDisplayProps) {
             className="value-change flex min-w-0 flex-wrap items-baseline gap-2"
           >
             <p
-              className={`display-number min-w-0 font-sans text-xl font-semibold ${
+              className={`display-number min-w-0 font-semibold ${compact ? 'text-[15px]' : 'text-xl'} ${
                 value >= 0 ? 'text-gain' : 'text-loss'
               }`}
             >
               {signedValue}
             </p>
             <span
-              className={`text-xs sm:text-sm font-semibold tabular-nums ${
+              className={`text-xs font-medium tabular-nums ${
                 value >= 0 ? 'text-gain' : 'text-loss'
               }`}
             >

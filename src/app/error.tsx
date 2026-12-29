@@ -20,13 +20,17 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
       id="main-content"
     >
       <section className="max-w-sm text-center" role="alert">
-        <h1 className="font-serif text-3xl tracking-tight">
+        <h1 className="text-3xl font-semibold tracking-tight">
           We couldn&apos;t load this view
         </h1>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-3 text-sm text-muted-foreground">
           {error.digest ? `Reference ${error.digest}` : 'Please try again.'}
         </p>
-        <Button className="mt-6" onPress={reset} variant="primary">
+        <Button
+          className="mt-6 min-h-11 rounded-xl"
+          onPress={reset}
+          variant="primary"
+        >
           Try again
         </Button>
       </section>

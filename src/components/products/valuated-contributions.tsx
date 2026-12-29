@@ -84,7 +84,7 @@ export function ValuatedContributions({
         so real gain and annualized return (XIRR) stay accurate.
       </p>
 
-      <ul className="flex flex-col rounded-md bg-surface-secondary">
+      <ul className="flex flex-col overflow-hidden rounded-xl bg-surface-secondary">
         {editor.items.length === 0 && editor.editing !== 'new' && (
           <li className="px-3 py-3 text-xs text-muted-foreground">
             No contributions yet. Add deposits or withdrawals to compute real
@@ -134,7 +134,7 @@ export function ValuatedContributions({
               Net invested ({currency})
             </span>
             <span
-              className={`font-mono font-semibold tabular-nums ${
+              className={`font-semibold tabular-nums ${
                 netInvested >= 0 ? 'text-gain' : 'text-loss'
               }`}
             >
@@ -153,7 +153,7 @@ export function ValuatedContributions({
             </span>
           ) : (
             <span
-              className={`font-mono font-semibold tabular-nums ${
+              className={`font-semibold tabular-nums ${
                 realReturn >= 0 ? 'text-gain' : 'text-loss'
               }`}
             >

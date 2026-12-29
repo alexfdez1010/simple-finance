@@ -18,7 +18,7 @@ interface AddProductDialogProps {
 }
 
 /**
- * Add product dialog with tabbed interface for Yahoo and Custom products
+ * Add product dialog with tabbed interface for Yahoo, custom and valuated products
  *
  * @param props - Dialog props with open state and tab selection
  * @returns Dialog element
@@ -50,7 +50,7 @@ export function AddProductDialog({
           <Modal.Dialog className="rounded-xl">
             <Modal.CloseTrigger aria-label="Close" />
             <Modal.Header className="pb-2">
-              <Modal.Heading className="font-serif text-xl tracking-tight">
+              <Modal.Heading className="text-lg font-semibold tracking-tight">
                 Add Product
               </Modal.Heading>
               <p className="max-w-md text-sm text-muted-foreground">
@@ -62,12 +62,14 @@ export function AddProductDialog({
                 key={defaultTab}
                 className="w-full"
                 defaultSelectedKey={defaultTab}
-                variant="secondary"
               >
-                <Tabs.List aria-label="Product type" className="w-full">
+                <Tabs.List
+                  aria-label="Product type"
+                  className="w-full rounded-xl bg-default/70"
+                >
                   <Tabs.Tab
                     id="yahoo"
-                    className="flex-1 px-2 text-xs sm:text-sm"
+                    className="flex-1 rounded-lg px-2 text-xs sm:text-sm"
                   >
                     <span className="flex items-center justify-center gap-2 whitespace-nowrap">
                       <ChartLineUp
@@ -78,10 +80,11 @@ export function AddProductDialog({
                       />
                       Yahoo Finance
                     </span>
+                    <Tabs.Indicator className="rounded-lg" />
                   </Tabs.Tab>
                   <Tabs.Tab
                     id="custom"
-                    className="flex-1 px-2 text-xs sm:text-sm"
+                    className="flex-1 rounded-lg px-2 text-xs sm:text-sm"
                   >
                     <span className="flex items-center justify-center gap-2 whitespace-nowrap">
                       <Vault
@@ -92,10 +95,11 @@ export function AddProductDialog({
                       />
                       Custom
                     </span>
+                    <Tabs.Indicator className="rounded-lg" />
                   </Tabs.Tab>
                   <Tabs.Tab
                     id="valuated"
-                    className="flex-1 px-2 text-xs sm:text-sm"
+                    className="flex-1 rounded-lg px-2 text-xs sm:text-sm"
                   >
                     <span className="flex items-center justify-center gap-2 whitespace-nowrap">
                       <Pulse
@@ -106,15 +110,16 @@ export function AddProductDialog({
                       />
                       Valuated
                     </span>
+                    <Tabs.Indicator className="rounded-lg" />
                   </Tabs.Tab>
                 </Tabs.List>
-                <Tabs.Panel id="yahoo" className="pt-5">
+                <Tabs.Panel id="yahoo" className="px-0 pt-5">
                   <YahooProductForm onSuccess={handleSuccess} />
                 </Tabs.Panel>
-                <Tabs.Panel id="custom" className="pt-5">
+                <Tabs.Panel id="custom" className="px-0 pt-5">
                   <CustomProductForm onSuccess={handleSuccess} />
                 </Tabs.Panel>
-                <Tabs.Panel id="valuated" className="pt-5">
+                <Tabs.Panel id="valuated" className="px-0 pt-5">
                   <ValuatedProductForm onSuccess={handleSuccess} />
                 </Tabs.Panel>
               </Tabs>

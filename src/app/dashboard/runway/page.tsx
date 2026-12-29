@@ -6,7 +6,7 @@ import { loadRunwayPage } from '@/lib/server/runway-page-data';
 export default async function RunwayPage() {
   const { products, rates, settings } = await loadRunwayPage();
   return (
-    <CurrencyWorkspace rates={rates} title="Runway & FIRE" description="">
+    <CurrencyWorkspace rates={rates} title="Runway & FIRE">
       <RunwayWorkspace
         products={products.map(
           ({ currentValueEur, expectedAnnualReturn, simpleInterest }) => ({

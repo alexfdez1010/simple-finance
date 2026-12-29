@@ -20,7 +20,7 @@ export function DetailItem({ label, value, className }: DetailItemProps) {
     <div className="min-w-0">
       <dt className="mb-0.5 text-xs text-muted-foreground">{label}</dt>
       <dd
-        className={`display-number text-sm font-medium tracking-normal ${className ?? 'text-foreground'}`}
+        className={`display-number text-[13px] font-medium tracking-normal ${className ?? 'text-foreground'}`}
       >
         {value}
       </dd>

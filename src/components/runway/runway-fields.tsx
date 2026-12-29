@@ -46,7 +46,7 @@ export function RunwayNumberField({
         max={max}
         step={step}
         required={required}
-        className={prominent ? 'h-12 text-xl' : undefined}
+        className={prominent ? 'h-12 text-lg' : undefined}
         aria-describedby={help ? `runway-${name}-help` : undefined}
       />
       {help && (
@@ -58,7 +58,7 @@ export function RunwayNumberField({
   );
 }
 
-/** Collects the shared monthly living cost and annual inflation assumptions. */
+/** Collects every simulation assumption together so both projections share one visible plan. */
 export function RunwayFields({
   settings,
   actions,
@@ -69,7 +69,7 @@ export function RunwayFields({
   const values = settings ?? DEFAULT_RUNWAY_SETTINGS;
   return (
     <>
-      <div className="grid items-end gap-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto]">
+      <div className="grid items-end gap-5 sm:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
         <RunwayNumberField
           name="monthlyExpenses"
           label="Monthly living cost (EUR)"
@@ -79,12 +79,18 @@ export function RunwayFields({
         <RunwayNumberField
           name="annualInflation"
           label="Annual inflation (%)"
-          value={values.annualInflation * 100}
+          value={Number((values.annualInflation * 100).toFixed(2))}
           min={-20}
           max={100}
           prominent
         />
-        <div className="sm:col-span-2 lg:col-span-1">{actions}</div>
+        <RunwayNumberField
+          name="monthlyContribution"
+          label="Monthly investment after living costs (EUR)"
+          value={values.monthlyContribution}
+          prominent
+        />
+        <div>{actions}</div>
       </div>
     </>
   );

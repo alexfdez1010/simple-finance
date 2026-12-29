@@ -24,7 +24,7 @@ async function createCustomProduct(
   date: string,
 ) {
   await page.getByRole('button', { name: 'Custom Product' }).click();
-  await page.getByRole('tab', { name: 'Custom Product' }).click();
+  await page.getByRole('tab', { name: 'Custom' }).click();
   await page.getByLabel('Product Name').fill(name);
   await page.getByLabel('Annual Rate (%)').fill(rate);
   await page.locator('#custom-investment').fill(investment);

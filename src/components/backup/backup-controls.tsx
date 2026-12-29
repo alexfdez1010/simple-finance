@@ -23,11 +23,14 @@ export function BackupControls() {
   }
   return (
     <section aria-label="Data backup" className="space-y-3">
-      <div className="flex flex-wrap gap-2 sm:justify-end">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="mr-auto w-full text-[15px] font-semibold tracking-tight sm:w-auto">
+          Backup
+        </h2>
         <Button
           size="sm"
           variant="outline"
-          className="min-h-11"
+          className="min-h-11 bg-card"
           disabled={!!backup.busy || !!backup.pending}
           onPress={backup.download}
           aria-busy={backup.busy === 'export'}
@@ -38,7 +41,7 @@ export function BackupControls() {
         <Button
           size="sm"
           variant="outline"
-          className="min-h-11"
+          className="min-h-11 bg-card"
           disabled={!!backup.busy || !!backup.pending}
           onPress={openPicker}
           aria-busy={backup.busy === 'read'}
@@ -60,15 +63,12 @@ export function BackupControls() {
         />
       </div>
       {backup.error && !backup.pending && (
-        <p role="alert" className="text-sm text-destructive sm:text-right">
+        <p role="alert" className="text-sm text-destructive">
           {backup.error}
         </p>
       )}
       {backup.message && (
-        <p
-          role="status"
-          className="text-sm text-muted-foreground sm:text-right"
-        >
+        <p role="status" className="text-sm text-muted-foreground">
           {backup.message}
         </p>
       )}

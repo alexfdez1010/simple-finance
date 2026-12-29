@@ -13,6 +13,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Modal } from '@heroui/react';
 import { Button } from '@/components/ui/button';
+import { RangeSelector } from '@/components/ui/range-selector';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ProductHistoryChart } from '@/components/products/product-history-chart';
@@ -112,7 +113,7 @@ export function ProductHistoryDialog({ product, open, onOpenChange }: Props) {
             <Modal.CloseTrigger aria-label="Close" />
             <Modal.Header className="pb-2">
               <div className="flex min-w-0 flex-wrap items-center gap-2 pr-8">
-                <Modal.Heading className="min-w-0 break-words font-serif text-xl tracking-tight [overflow-wrap:anywhere]">
+                <Modal.Heading className="min-w-0 break-words text-lg font-semibold tracking-tight [overflow-wrap:anywhere]">
                   {product.name}
                 </Modal.Heading>
                 <Badge variant="secondary">{badgeLabel}</Badge>
@@ -153,27 +154,20 @@ export function ProductHistoryDialog({ product, open, onOpenChange }: Props) {
                 </p>
               ) : (
                 <>
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <p className="min-w-0 max-w-full break-words text-2xl font-semibold tabular-nums [overflow-wrap:anywhere]">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <p className="min-w-0 max-w-full break-words display-number text-2xl font-semibold text-foreground [overflow-wrap:anywhere]">
                       {format(lastActual)}
                     </p>
                     {canProject && (
-                      <div
-                        className="flex flex-wrap gap-1"
-                        aria-label="Projection horizon"
-                      >
-                        {HORIZON_OPTIONS.map((years) => (
-                          <Button
-                            key={years}
-                            variant={horizon === years ? 'default' : 'ghost'}
-                            size="xs"
-                            aria-pressed={horizon === years}
-                            onClick={() => setHorizon(years)}
-                          >
-                            {years === 0 ? 'Now' : `+${years}y`}
-                          </Button>
-                        ))}
-                      </div>
+                      <RangeSelector
+                        label="Projection horizon"
+                        options={HORIZON_OPTIONS}
+                        value={horizon}
+                        onChange={setHorizon}
+                        formatOption={(years) =>
+                          years === 0 ? 'Now' : `+${years}y`
+                        }
+                      />
                     )}
                   </div>
                   <ProductHistoryChart data={merged} splitDate={splitDate} />

@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip } from '@/components/ui/chart';
+import { formatMonth } from './chart-dates';
 import { useDisplayCurrency } from './display-currency-context';
 import type { MonthlyInvestmentGain } from '@/lib/domain/services/monthly-investment-gains';
 
@@ -38,7 +39,7 @@ function GainTooltip({
   if (!active || !row) return null;
   return (
     <div className="rounded-md border border-border bg-overlay p-3 text-xs shadow-sm">
-      <p className="mb-2 font-semibold">{row.month}</p>
+      <p className="mb-2 font-semibold">{formatMonth(row.month)}</p>
       <p>Previous close: {format(row.openingValue)}</p>
       <p>Month close: {format(row.closingValue)}</p>
       <p>Net contributions: {format(row.netContributions)}</p>
@@ -59,14 +60,11 @@ export function MonthlyInvestmentGainsChart({
 }) {
   const { format } = useDisplayCurrency();
   return (
-    <Card aria-label="Monthly investment gains" className="min-w-0">
+    <Card aria-label="Monthly investment gains" className="h-full min-w-0">
       <CardHeader>
-        <CardTitle className="font-serif text-lg">
-          Monthly Investment Gains
-        </CardTitle>
+        <CardTitle>Monthly Investment Gains</CardTitle>
         <CardDescription>
-          Month close − previous close − net contributions (deposits minus
-          withdrawals), completed months with both closing snapshots only
+          Change in month-end value minus net contributions
         </CardDescription>
       </CardHeader>
       <CardContent className="min-w-0">
@@ -84,10 +82,11 @@ export function MonthlyInvestmentGainsChart({
               }}
               className="h-[280px] w-full"
             >
-              <BarChart data={data} accessibilityLayer maxBarSize={64}>
+              <BarChart data={data} accessibilityLayer maxBarSize={48}>
                 <CartesianGrid vertical={false} strokeOpacity={0.15} />
                 <XAxis
                   dataKey="month"
+                  tickFormatter={formatMonth}
                   tickLine={false}
                   axisLine={false}
                   tick={{ fontSize: 11 }}
@@ -145,7 +144,7 @@ export function MonthlyInvestmentGainsChart({
                     {data.map((row) => (
                       <tr key={row.month}>
                         <th scope="row" className="p-2">
-                          {row.month}
+                          {formatMonth(row.month)}
                         </th>
                         {[
                           row.openingValue,

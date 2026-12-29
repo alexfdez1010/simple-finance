@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowRight } from '@phosphor-icons/react';
+import { BrandMark } from '@/components/ui/brand-mark';
 import { AuthBrand } from './auth-brand';
 import { authClient } from '@/lib/auth/client';
 import { safeRedirect } from '@/lib/auth/redirect';
@@ -65,12 +66,12 @@ export function AuthForm({ canRegister }: { canRegister: boolean }) {
       <AuthBrand />
       <section className="flex min-h-dvh items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-[360px] animate-fade-up">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Simple Finance
-          </h1>
-          <h2 className="mt-3 text-lg">
+          <div className="mb-10 lg:hidden">
+            <BrandMark />
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight">
             {canRegister ? 'Create your account' : 'Sign in'}
-          </h2>
+          </h1>
           {canRegister && (
             <p className="mt-2 text-sm text-muted-foreground">
               Registration closes after this account is created.
@@ -128,7 +129,7 @@ export function AuthForm({ canRegister }: { canRegister: boolean }) {
             <button
               type="submit"
               disabled={busy}
-              className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-60"
+              className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-60"
             >
               {busy
                 ? 'Please wait…'

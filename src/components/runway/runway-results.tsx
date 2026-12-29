@@ -26,7 +26,7 @@ export function RunwayResults({
   return (
     <section
       aria-label="Monthly cost coverage"
-      className="balance-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8"
+      className="balance-surface flex flex-col justify-between rounded-2xl p-5 sm:p-6"
     >
       <div>
         <p className="text-sm text-white/75">Estimated runway</p>

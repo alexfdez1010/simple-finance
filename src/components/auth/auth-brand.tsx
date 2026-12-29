@@ -24,19 +24,12 @@ export function AuthBrand() {
           className="-my-6 max-w-[400px] xl:max-w-[460px]"
         />
       </div>
-      <div className="relative z-10 max-w-md pb-8">
+      <div className="relative z-10 max-w-md">
         <p className="text-4xl font-medium leading-[1.12] tracking-[-0.035em] xl:text-5xl">
           Your wealth
           <br />A clearer perspective
         </p>
-        <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
-          Every investment, contribution, and moment of progress, together in
-          one personal space
-        </p>
       </div>
-      <p className="relative z-10 text-xs text-white/55">
-        Your private portfolio
-      </p>
     </aside>
   );
 }

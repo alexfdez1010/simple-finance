@@ -55,7 +55,9 @@ test('shows monthly gains excluding deposits and withdrawals', async ({
   await expect(card.getByLabel('Investment gains by month')).toBeVisible();
   await card.getByText('View monthly breakdown', { exact: true }).click();
   const row = card.getByRole('row').nth(1);
-  await expect(row).toContainText(closing.toISOString().slice(0, 7));
+  await expect(row).toContainText(
+    `${closing.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${closing.toISOString().slice(2, 4)}`,
+  );
   const cells = row.getByRole('cell');
   await expect(cells.nth(0)).toContainText('1000,00');
   await expect(cells.nth(1)).toContainText('1350,00');

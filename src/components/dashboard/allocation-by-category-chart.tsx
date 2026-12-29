@@ -3,13 +3,7 @@
 import { useMemo } from 'react';
 import { ChartDonut } from '@phosphor-icons/react';
 import { Cell, Pie, PieChart } from 'recharts';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   ChartContainer,
   ChartTooltip,
@@ -66,7 +60,6 @@ export function AllocationByCategoryChart({
     <Card className="h-full">
       <CardHeader>
         <CardTitle>Allocation by Category</CardTitle>
-        <CardDescription>Asset-class split of your holdings</CardDescription>
       </CardHeader>
       <CardContent>
         {enriched.length === 0 ? (

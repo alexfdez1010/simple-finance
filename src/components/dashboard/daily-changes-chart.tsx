@@ -45,7 +45,7 @@ export function DailyChangesChart({ data }: DailyChangesChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">Daily Changes</CardTitle>
+          <CardTitle>Daily Changes</CardTitle>
           <CardDescription>
             No data yet, at least 2 daily snapshots are needed
           </CardDescription>
@@ -59,15 +59,15 @@ export function DailyChangesChart({ data }: DailyChangesChartProps) {
   const negativeCount = data.filter((d) => d.change < 0).length;
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader className="pb-2">
-        <CardTitle className="font-serif text-lg">Daily Changes</CardTitle>
+        <CardTitle>Daily Changes</CardTitle>
         <CardDescription>Last {data.length} days</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${totalChange >= 0 ? 'text-gain' : 'text-loss'}`}
+            className={`display-number text-2xl font-semibold ${totalChange >= 0 ? 'text-gain' : 'text-loss'}`}
           >
             {totalChange >= 0 ? '+' : ''}
             {format(totalChange)}
@@ -116,8 +116,8 @@ export function DailyChangesChart({ data }: DailyChangesChartProps) {
                   key={`cell-${index}`}
                   fill={
                     entry.change >= 0
-                      ? 'oklch(0.55 0.17 155)' // gain green
-                      : 'oklch(0.55 0.20 25)' // loss red
+                      ? 'var(--gain)' // gain green
+                      : 'var(--loss)' // loss red
                   }
                 />
               ))}

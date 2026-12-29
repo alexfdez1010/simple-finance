@@ -66,7 +66,7 @@ export function DeleteProductDialog({
               <AlertDialog.Icon status="danger">
                 <Trash aria-hidden size={24} weight="duotone" />
               </AlertDialog.Icon>
-              <AlertDialog.Heading className="font-serif tracking-tight">
+              <AlertDialog.Heading className="font-semibold tracking-tight">
                 Delete Product
               </AlertDialog.Heading>
             </AlertDialog.Header>

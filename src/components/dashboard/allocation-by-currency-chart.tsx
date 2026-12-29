@@ -1,27 +1,6 @@
-/**
- * Allocation by source currency: portfolio split by the underlying currency
- * each holding is denominated in (EUR / USD / BTC / ETH / XAUT). Different
- * lens from PortfolioAllocation (per-product) — surfaces FX exposure.
- * @module components/dashboard/allocation-by-currency-chart
- */
-
 'use client';
 
-import { useMemo } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from 'recharts';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from '@/components/ui/chart';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
 
 interface CurrencyAllocationItem {
@@ -29,125 +8,88 @@ interface CurrencyAllocationItem {
   value: number;
 }
 
-interface AllocationByCurrencyChartProps {
-  data: CurrencyAllocationItem[];
-}
-
-const chartConfig = {
-  value: { label: 'Value', color: 'var(--chart-1)' },
-} satisfies ChartConfig;
-
 const CURRENCY_COLORS: Record<string, string> = {
-  EUR: 'oklch(0.6 0.13 250)',
-  USD: 'oklch(0.6 0.15 145)',
-  BTC: 'oklch(0.7 0.16 60)',
-  ETH: 'oklch(0.55 0.12 290)',
-  XAUT: 'oklch(0.7 0.13 90)',
+  EUR: 'var(--chart-1)',
+  USD: 'var(--chart-4)',
+  BTC: 'var(--chart-3)',
+  ETH: 'var(--chart-2)',
+  XAUT: 'var(--chart-5)',
 };
-const FALLBACK_COLOR = 'oklch(0.55 0.06 250)';
+const FALLBACK_COLOR = 'var(--muted)';
 
 /**
- * Horizontal bar chart of holdings grouped by underlying currency.
- *
- * @param props - Component props with grouped values
- * @returns Chart element
+ * Splits the portfolio by the currency in which each holding is denominated.
+ * @param props - EUR valuations grouped by source currency.
+ * @returns A single proportional bar and labelled amounts; signed totals omit percentages.
+ * Amounts follow the display preference while labels keep the source currency.
  */
 export function AllocationByCurrencyChart({
   data,
-}: AllocationByCurrencyChartProps) {
+}: {
+  data: CurrencyAllocationItem[];
+}) {
   const { format } = useDisplayCurrency();
-
-  const enriched = useMemo(() => {
-    const total = data.reduce((s, d) => s + d.value, 0);
-    return data.map((d) => ({
-      ...d,
-      pct: total > 0 ? (d.value / total) * 100 : 0,
-    }));
-  }, [data]);
-
-  if (enriched.length === 0) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Allocation by Currency
-          </CardTitle>
-          <CardDescription>
-            Add a product to see your currency exposure
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    );
-  }
-
-  const dominant = enriched[0];
+  const total = data.reduce((sum, item) => sum + item.value, 0);
+  const canChart = total > 0 && data.every((item) => item.value >= 0);
+  const color = (currency: string) =>
+    CURRENCY_COLORS[currency] ?? FALLBACK_COLOR;
 
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="font-serif text-lg">
-          Allocation by Currency
-        </CardTitle>
-        <CardDescription>FX exposure per holding</CardDescription>
+      <CardHeader>
+        <CardTitle>Allocation by Currency</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="text-xl sm:text-2xl font-bold tabular-nums">
-            {dominant.currency}{' '}
-            <span className="text-muted-foreground text-sm font-medium">
-              {dominant.pct.toFixed(0)}%
-            </span>
+        {data.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Add a product to see your currency exposure
           </p>
-          <span className="text-xs font-medium text-muted-foreground tabular-nums">
-            {enriched.length} currencies · top {format(dominant.value)}
-          </span>
-        </div>
-        <ChartContainer config={chartConfig} className="h-[220px] w-full">
-          <BarChart
-            data={enriched}
-            layout="vertical"
-            margin={{ left: 4, right: 12, top: 4, bottom: 4 }}
-          >
-            <CartesianGrid horizontal={false} strokeOpacity={0.3} />
-            <XAxis
-              type="number"
-              tickLine={false}
-              axisLine={false}
-              tickFormatter={(v) => format(Number(v), { compact: true })}
-              tick={{ fontSize: 11 }}
-            />
-            <YAxis
-              type="category"
-              dataKey="currency"
-              tickLine={false}
-              axisLine={false}
-              width={56}
-              tick={{ fontSize: 11, fontWeight: 600 }}
-            />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  formatter={(v, _n, item) => {
-                    const pct = (item?.payload as { pct: number } | undefined)
-                      ?.pct;
-                    return [
-                      `${format(Number(v))} · ${pct?.toFixed(1) ?? '0'}%`,
-                      'Value',
-                    ];
-                  }}
-                />
-              }
-            />
-            <Bar isAnimationActive={false} dataKey="value" radius={4}>
-              {enriched.map((d, i) => (
-                <Cell
-                  key={`c-${i}`}
-                  fill={CURRENCY_COLORS[d.currency] ?? FALLBACK_COLOR}
-                />
+        ) : (
+          <>
+            {canChart && (
+              <div aria-hidden className="mt-2 mb-5 flex h-3 gap-0.5">
+                {data
+                  .filter((item) => item.value > 0)
+                  .map((item) => (
+                    <div
+                      key={item.currency}
+                      className="min-w-1 rounded-sm first:rounded-l-full last:rounded-r-full"
+                      style={{
+                        flexGrow: item.value / total,
+                        flexBasis: 0,
+                        backgroundColor: color(item.currency),
+                      }}
+                    />
+                  ))}
+              </div>
+            )}
+            <ul
+              aria-label="Currency values"
+              className="grid gap-x-10 gap-y-4 sm:grid-cols-2 xl:grid-cols-4"
+            >
+              {data.map((item) => (
+                <li key={item.currency} className="min-w-0">
+                  <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <span
+                      aria-hidden
+                      className="size-2 rounded-full"
+                      style={{ backgroundColor: color(item.currency) }}
+                    />
+                    {item.currency}
+                  </p>
+                  <p className="display-number mt-1 text-lg font-semibold">
+                    {format(item.value)}
+                    <span className="ml-2 text-xs font-normal tracking-normal text-muted-foreground">
+                      {canChart
+                        ? `${((item.value / total) * 100).toFixed(1)}%`
+                        : '—'}
+                    </span>
+                  </p>
+                </li>
               ))}
-            </Bar>
-          </BarChart>
-        </ChartContainer>
+            </ul>
+          </>
+        )}
       </CardContent>
     </Card>
   );

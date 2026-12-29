@@ -61,7 +61,7 @@ export function EditProductDialog({
             <Modal.CloseTrigger aria-label="Close" />
             <Modal.Header className="pb-2">
               <div className="flex items-center gap-2">
-                <Modal.Heading className="font-serif text-xl tracking-tight">
+                <Modal.Heading className="text-lg font-semibold tracking-tight">
                   Edit Product
                 </Modal.Heading>
                 <Badge variant="secondary">{typeBadge}</Badge>

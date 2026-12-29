@@ -182,18 +182,20 @@ The implemented hierarchy also uses 10–18px for compact navigation, identity, 
 
 At the large breakpoint (1024px), a fixed white rail occupies 240px and content uses the same left offset. The centered content container has a 1480px maximum. Horizontal gutters step from 16px to 32px to 48px; vertical workspace insets step from 28px to 40px to 48px. Workspace gaps grow from 24px to 32px, and ordinary card grids use 20px gaps.
 
-Below that breakpoint, the identity remains at the top while four navigation destinations form a fixed bottom dock inset 12px horizontally. Its bottom inset is the larger of 12px and the safe-area bottom. The main region reserves 104px plus the safe-area bottom so the dock cannot cover the last content. Touch destinations remain at least 48px high; page actions and analytics destinations use a 44px minimum.
+Below that breakpoint, the identity remains at the top while five navigation destinations form a fixed bottom dock inset 12px horizontally. Its bottom inset is the larger of 12px and the safe-area bottom. The main region reserves 104px plus the safe-area bottom so the dock cannot cover the last content. Touch destinations remain at least 48px high; page actions and analytics destinations use a 44px minimum.
+
+Holdings share one list surface with comparable columns when their container reaches 1024px, and become separate compact surfaces below that width. This is a container query, so the navigation rail never squeezes the columns. Runway keeps every assumption in one form above both projections.
 
 Cards use 20px insets before 24px at the small breakpoint. The card adapter removes HeroUI's outer padding and gap so headers and bodies own these insets exactly once. The balance panel uses 24px before 32px. The home summary and chart proportions belong to its surface brief; future pages should follow the same spacing and shrinking-width discipline without copying its composition. Dense history regions may scroll inside their own labelled container.
 
 ## Elevation & Depth
 
-White cards use a low, diffuse surface shadow; interactive holding cards rise slightly on hover-capable pointers. The dark balance panel uses a restrained radial light. The mobile dock alone adds translucency and backdrop blur; reduced-transparency preferences replace it with an opaque surface. Dialogs retain a stronger overlay shadow and dimming backdrop.
+White cards use a low, diffuse surface shadow; holding rows use a quiet fill on hover. The dark balance panel uses a restrained radial light. The mobile dock alone adds translucency and backdrop blur; reduced-transparency preferences replace it with an opaque surface. Dialogs retain a stronger overlay shadow and dimming backdrop.
 
 ### Shadow Vocabulary
 
 - **Surface:** `0 4px 24px rgb(25 36 60 / 0.035)` separates content from the ground.
-- **Hover:** `0 12px 36px rgb(25 36 60 / 0.08)` accompanies the 3px lift on interactive cards.
+- **Hover:** `0 12px 36px rgb(25 36 60 / 0.08)` accompanies the 3px lift on elements using `lift`.
 - **Dock:** `0 8px 40px rgb(25 36 60 / 0.12)` separates the floating mobile navigation.
 - **Overlay:** `0 24px 80px rgb(21 30 50 / 0.18)` identifies modal content.
 
@@ -223,13 +225,15 @@ The shared adapted input remains a 40px-high secondary HeroUI field with tabular
 
 ### Navigation
 
-Desktop links combine an icon and label, with selection conveyed by the fill and icon weight; the mobile dock stacks icons and labels in four equal columns. Current routes use an eight-percent blue fill and expose `aria-current`. Analytics uses a neutral segmented group with a white selected item. All navigation uses real links and preserves independent route loading.
+Desktop links combine an icon and label, with selection conveyed by the fill and icon weight; the mobile dock stacks icons and labels in five equal columns. Current routes use an eight-percent blue fill and expose `aria-current`. Analytics uses a neutral segmented group with a white selected item. All navigation uses real links and preserves independent route loading.
 
 ### Balance and Charts
 
 The dark balance panel anchors the overview; supporting capital, return, latest change, and forecast remain separate readable figures. At desktop widths, the balance and supporting figures use a 1:1.2 ratio. Below 640px, supporting figures become rows with labels on the left and comparable amounts on the right. The balance percentage explicitly identifies its all-time period. Projections occupy a muted inset surface with their assumption text kept inside it; the period display sizes to its content rather than stretching through the disclaimer. Loading skeletons follow the same arrangement. Missing snapshot history displays an em dash and an explanation. The evolution area uses the first chart color and a unique gradient ID per instance. Its controls select observations, labelled “pts”. Its value axis reserves 82px for compact amounts and currency units. The category ring is accompanied by every category's value and percentage; signed or zero totals omit the ring and explain unavailable percentages.
 
-The navigation rail describes the product as “Portfolio & performance” and keeps its four destinations and private-portfolio footer. It omits the repeated analytics promotional card. Empty holdings summaries name the next step directly: “Add your first holding”, linking to the existing management workspace.
+The navigation rail shows the brand, five destinations, account security and sign-out, without a tagline. Page headings omit descriptions that only restate the title. Empty holdings summaries name the next step directly: “Add your first holding”, linking to the existing management workspace.
+
+Every chart window uses the shared `RangeSelector`; do not add per-chart button styles. Holding weights, currency exposure and contribution to return use directly labelled HTML bars instead of truncated chart axes. Weights use the complete portfolio, never the filtered list, and signed totals omit percentages. Months read “Apr 26” and chart card titles share the title role.
 
 ### Motion and Dialogs
 
@@ -259,3 +263,7 @@ The global reduced-motion override suppresses animations and transitions, remove
 ## Shared Select alignment
 
 The global `.select__trigger` centers its contents vertically at every control height, including placeholders and wrapped values. Decorative separator lines and authentication rings are omitted; field borders, focus outlines, and financial chart marks retain their functional roles.
+
+## Pattern references
+
+The 2026-12-29 refinement reviewed comparable products on Mobbin and adapted structure, not branding: [Uniswap holdings](https://mobbin.com/screens/7a5787de-0ea9-4dfe-937a-096b72337e4f) for comparable rows with weights, [Stripe allocation](https://mobbin.com/screens/678e5c48-49d2-48cc-bdf8-5a1962be35b5) for the labelled proportional bar, [Quicken retirement planner](https://mobbin.com/screens/83885d0d-82e5-45f1-94b4-17cd3148065e) for grouped assumptions and [Contra security](https://mobbin.com/screens/b1a5e51d-8735-4109-9ed4-2c3e241f5f7a) for explicit protection status.

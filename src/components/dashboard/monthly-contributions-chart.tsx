@@ -31,6 +31,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
+import { formatMonth } from './chart-dates';
 import { useDisplayCurrency } from '@/components/dashboard/display-currency-context';
 
 interface MonthlyContribution {
@@ -48,17 +49,8 @@ const chartConfig = {
   net: { label: 'Net', color: 'var(--chart-1)' },
 } satisfies ChartConfig;
 
-const GAIN_COLOR = 'oklch(0.55 0.17 155)';
-const LOSS_COLOR = 'oklch(0.55 0.20 25)';
-
-/** Format YYYY-MM as "Apr '26" for axis ticks. */
-function fmtMonth(yyyymm: string): string {
-  const [y, m] = yyyymm.split('-').map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString('en-US', {
-    month: 'short',
-    year: '2-digit',
-  });
-}
+const GAIN_COLOR = 'var(--gain)';
+const LOSS_COLOR = 'var(--loss)';
 
 /**
  * Diverging bar chart of net contributions per month plus a net-line.
@@ -85,9 +77,7 @@ export function MonthlyContributionsChart({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">
-            Monthly Contributions
-          </CardTitle>
+          <CardTitle>Monthly Contributions</CardTitle>
           <CardDescription>
             No contributions yet, add deposits or withdrawals to a custom
             product
@@ -100,15 +90,13 @@ export function MonthlyContributionsChart({
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="font-serif text-lg">
-          Monthly Contributions
-        </CardTitle>
+        <CardTitle>Monthly Contributions</CardTitle>
         <CardDescription>Deposits and withdrawals per month</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${stats.net >= 0 ? 'text-gain' : 'text-loss'}`}
+            className={`display-number text-2xl font-semibold ${stats.net >= 0 ? 'text-gain' : 'text-loss'}`}
           >
             {stats.net >= 0 ? '+' : ''}
             {format(stats.net)}
@@ -122,8 +110,9 @@ export function MonthlyContributionsChart({
         <ChartContainer config={chartConfig} className="h-[240px] w-full">
           <ComposedChart
             data={data}
-            margin={{ left: 4, right: 4 }}
+            margin={{ top: 8, left: 4, right: 4 }}
             stackOffset="sign"
+            maxBarSize={64}
           >
             <CartesianGrid vertical={false} strokeOpacity={0.3} />
             <XAxis
@@ -132,7 +121,7 @@ export function MonthlyContributionsChart({
               axisLine={false}
               tickMargin={8}
               tick={{ fontSize: 11 }}
-              tickFormatter={fmtMonth}
+              tickFormatter={formatMonth}
             />
             <YAxis
               tickLine={false}
@@ -145,7 +134,7 @@ export function MonthlyContributionsChart({
             <ChartTooltip
               content={
                 <ChartTooltipContent
-                  labelFormatter={(v) => fmtMonth(v as string)}
+                  labelFormatter={(v) => formatMonth(v as string)}
                   formatter={(v, n) => {
                     const label =
                       n === 'deposits'

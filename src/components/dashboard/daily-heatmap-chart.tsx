@@ -42,7 +42,7 @@ export function DailyHeatmapChart({ data }: DailyHeatmapChartProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-serif text-lg">Daily Heatmap</CardTitle>
+          <CardTitle>Daily Heatmap</CardTitle>
           <CardDescription>
             No daily snapshots yet, the heatmap fills in as history accrues
           </CardDescription>
@@ -56,12 +56,12 @@ export function DailyHeatmapChart({ data }: DailyHeatmapChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-serif text-lg">Daily Heatmap</CardTitle>
+        <CardTitle>Daily Heatmap</CardTitle>
         <CardDescription>Last {HEATMAP_WEEKS} weeks</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="font-serif text-2xl tabular-nums">
+          <p className="display-number text-2xl font-semibold">
             <span className="text-gain">{model.up}</span>
             <span className="text-muted"> / </span>
             <span className="text-loss">{model.down}</span>
@@ -75,7 +75,7 @@ export function DailyHeatmapChart({ data }: DailyHeatmapChartProps) {
           <div className="flex flex-col gap-[3px] pr-1 text-[10px] text-muted">
             {WEEKDAYS.map((day, index) => (
               <span
-                className="h-3.5 leading-3.5"
+                className="h-3.5 leading-3.5 min-[1440px]:h-4 min-[1440px]:leading-4"
                 key={day}
                 style={{ visibility: index % 2 === 0 ? 'visible' : 'hidden' }}
               >
@@ -100,7 +100,7 @@ export function DailyHeatmapChart({ data }: DailyHeatmapChartProps) {
                   return (
                     <span
                       aria-hidden="true"
-                      className="size-3.5 rounded-sm"
+                      className="size-3.5 rounded-sm min-[1440px]:size-4"
                       key={cell.date}
                       style={{
                         backgroundColor: heatmapCellColor(

@@ -39,7 +39,7 @@ test.describe('Per-product snapshots and history dialog', () => {
     const productName = `Cron Custom ${Date.now()}`;
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
     await page.getByLabel('Product Name').fill(productName);
     await page.getByLabel('Annual Rate (%)').fill('4');
     await selectHeroOption(page, 'Currency', 'EUR (€)');
@@ -90,7 +90,7 @@ test.describe('Per-product snapshots and history dialog', () => {
     const productName = `Cron Idempotent ${Date.now()}`;
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
     await page.getByLabel('Product Name').fill(productName);
     await page.getByLabel('Annual Rate (%)').fill('3');
     await selectHeroOption(page, 'Currency', 'EUR (€)');
@@ -155,7 +155,7 @@ test.describe('Per-product snapshots and history dialog', () => {
     const productName = `History Dialog ${Date.now()}`;
     await page.goto('http://localhost:3000/dashboard/portfolio');
     await page.getByRole('button', { name: 'Custom Product' }).click();
-    await page.getByRole('tab', { name: 'Custom Product' }).click();
+    await page.getByRole('tab', { name: 'Custom' }).click();
     await page.getByLabel('Product Name').fill(productName);
     await page.getByLabel('Annual Rate (%)').fill('5');
     await selectHeroOption(page, 'Currency', 'EUR (€)');

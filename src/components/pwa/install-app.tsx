@@ -11,7 +11,7 @@ export function InstallApp() {
   return (
     <section
       aria-labelledby="install-heading"
-      className="max-w-2xl space-y-5 rounded-2xl bg-card p-5 sm:p-8"
+      className="finance-card space-y-5 p-5 sm:p-8"
     >
       <div className="flex items-center gap-4">
         <Image
@@ -22,7 +22,10 @@ export function InstallApp() {
           unoptimized
           className="rounded-xl"
         />
-        <h2 id="install-heading" className="text-xl font-semibold">
+        <h2
+          id="install-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
           Install Simple Finance
         </h2>
       </div>
@@ -30,7 +33,7 @@ export function InstallApp() {
         <button
           type="button"
           onClick={install}
-          className="min-h-12 rounded-xl bg-foreground px-5 text-sm text-background"
+          className="min-h-12 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Install app
         </button>

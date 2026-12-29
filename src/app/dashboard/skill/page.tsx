@@ -10,10 +10,7 @@ export default async function AgentPage() {
   const data = await loadAgentPage();
   return (
     <div className="workspace-content space-y-8">
-      <PageHeading
-        title="Agent setup"
-        description="Connect your assistant to your portfolio with the Simple Finance skill and MCP server"
-      />
+      <PageHeading title="Agent setup" />
       <SkillTab {...data} />
     </div>
   );

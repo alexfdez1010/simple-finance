@@ -105,7 +105,7 @@ test('controls mobile pages, isolates cached content and recovers from offline n
     await page
       .getByRole('heading', { name: 'You’re offline' })
       .evaluate((heading) => getComputedStyle(heading).fontSize),
-  ).toBe('30px');
+  ).toBe('24px');
   await page.screenshot({
     path: 'test-results/pwa-offline-mobile.png',
     fullPage: true,

@@ -36,7 +36,7 @@ export function ValuationRow({
   return (
     <>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="break-all font-mono tabular-nums text-foreground">
+        <span className="break-all text-sm font-medium tabular-nums text-foreground">
           {v.value} {symbol}
         </span>
         <span className="text-[11px] text-muted-foreground [overflow-wrap:anywhere]">

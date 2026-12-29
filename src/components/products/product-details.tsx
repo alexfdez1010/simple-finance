@@ -49,7 +49,7 @@ export function ProductDetails({
 
   if (product.type === 'YAHOO_FINANCE') {
     return (
-      <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 @md:grid-cols-4 @5xl:grid-cols-2">
         <DetailItem label="Quantity" value={String(product.quantity)} />
         <DetailItem
           label="Current price"
@@ -79,7 +79,7 @@ export function ProductDetails({
         ? 'Need 2+ valuations'
         : formatPercentage(expectedAnnualReturn * 100);
     return (
-      <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 @md:grid-cols-4 @5xl:grid-cols-2">
         <DetailItem
           label="Net invested"
           value={
@@ -107,7 +107,7 @@ export function ProductDetails({
   }
 
   return (
-    <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3">
+    <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 @md:grid-cols-4 @5xl:grid-cols-2">
       <DetailItem
         label="Annual rate"
         value={formatPercentage(product.custom.annualReturnRate * 100)}

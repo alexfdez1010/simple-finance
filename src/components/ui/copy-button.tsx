@@ -65,6 +65,7 @@ export function CopyButton({ value, label = 'Copy' }: CopyButtonProps) {
         type="button"
         variant="outline"
         size="sm"
+        className="min-h-11"
         disabled={status === 'pending'}
         onClick={copy}
       >

@@ -124,6 +124,9 @@ test.describe('Complete finance backups', () => {
     fixture.data.productSnapshots = fixture.data.productSnapshots.filter(
       (row) => row.productId === 'custom',
     );
+    fixture.data.valuated = [];
+    fixture.data.valuations = [];
+    fixture.data.valuatedContributions = [];
     fixture.data.contributions[1].amountEur = -50;
     expect((await restore(page.context().request, fixture)).ok()).toBeTruthy();
     await page.goto('http://localhost:3000/dashboard/portfolio');

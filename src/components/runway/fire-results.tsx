@@ -19,9 +19,11 @@ export function FireResults({
         ? 'Not reached within 50 years'
         : formatRunwayMonths(p.projectedFireMonth);
   return (
-    <section aria-label="FIRE estimate" className="finance-card p-6 sm:p-8">
+    <section aria-label="FIRE estimate" className="finance-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-base font-semibold">Financial independence</h3>
+        <h3 className="text-[15px] font-semibold tracking-tight">
+          Financial independence
+        </h3>
         <span
           className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${p.fireReached ? 'bg-gain/10 text-gain' : 'bg-primary/10 text-primary'}`}
         >

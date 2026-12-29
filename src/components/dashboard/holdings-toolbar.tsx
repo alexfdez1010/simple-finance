@@ -10,12 +10,7 @@ import {
   Select,
   TextField,
 } from '@heroui/react';
-import {
-  FunnelSimple,
-  MagnifyingGlass,
-  SlidersHorizontal,
-  X,
-} from '@phosphor-icons/react';
+import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import type { HoldingsSort, HoldingsTypeFilter } from './holdings-query';
 
 const TYPE_OPTIONS: readonly [HoldingsTypeFilter, string][] = [
@@ -50,15 +45,13 @@ export function HoldingsToolbar({
 }: HoldingsToolbarProps) {
   const inputId = useId();
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-4 sm:flex-row sm:items-end sm:p-5">
+    <div className="flex flex-col gap-3 sm:flex-row">
       <TextField
         className="min-w-0 flex-1"
         name="holdings-search"
         type="search"
       >
-        <Label className="mb-1 text-xs font-medium text-muted-foreground">
-          Search holdings
-        </Label>
+        <Label className="sr-only">Search holdings</Label>
         <div className="relative">
           <MagnifyingGlass
             aria-hidden
@@ -71,7 +64,7 @@ export function HoldingsToolbar({
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Name, symbol, or currency"
             variant="secondary"
-            className="min-h-12 w-full rounded-xl border-transparent pr-12 pl-10 transition-colors focus:border-primary [&::-webkit-search-cancel-button]:appearance-none"
+            className="min-h-12 w-full rounded-xl border-transparent bg-card pr-12 pl-10 transition-colors focus:border-primary [&::-webkit-search-cancel-button]:appearance-none"
           />
           {query && (
             <Button
@@ -106,11 +99,8 @@ export function HoldingsToolbar({
             }
           }}
         >
-          <Label className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <FunnelSimple aria-hidden size={13} />
-            Asset type
-          </Label>
-          <Select.Trigger className="min-h-12 rounded-xl border-transparent">
+          <Label className="sr-only">Asset type</Label>
+          <Select.Trigger className="min-h-12 rounded-xl border-transparent bg-card">
             <Select.Value />
             <Select.Indicator />
           </Select.Trigger>
@@ -136,11 +126,8 @@ export function HoldingsToolbar({
             onSortChange(value);
         }}
       >
-        <Label className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-          <SlidersHorizontal aria-hidden size={13} />
-          Sort holdings
-        </Label>
-        <Select.Trigger className="min-h-12 rounded-xl border-transparent">
+        <Label className="sr-only">Sort holdings</Label>
+        <Select.Trigger className="min-h-12 rounded-xl border-transparent bg-card">
           <Select.Value />
           <Select.Indicator />
         </Select.Trigger>

@@ -46,7 +46,7 @@ export function ProductSelect<T extends string>({
       variant="secondary"
     >
       <Label className="text-xs font-medium text-foreground">{label}</Label>
-      <Select.Trigger className="min-h-10 rounded-md">
+      <Select.Trigger className="min-h-10 rounded-xl">
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>

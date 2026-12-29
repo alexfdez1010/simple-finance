@@ -123,11 +123,11 @@ export function ValuatedProductForm({ onSuccess }: ValuatedProductFormProps) {
           onChange={setDaysToLiquidity}
         />
 
-        <fieldset className="rounded-md bg-surface-secondary p-3">
-          <legend className="px-1 text-xs font-semibold text-foreground">
+        <fieldset className="rounded-xl bg-surface-secondary p-4">
+          <legend className="float-left w-full text-[13px] font-semibold text-foreground">
             Initial valuation ({formData.currency})
           </legend>
-          <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="clear-left grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="valuated-value" className="text-[11px]">
                 Value ({symbol})
@@ -170,7 +170,7 @@ export function ValuatedProductForm({ onSuccess }: ValuatedProductFormProps) {
           </Field>
         </fieldset>
 
-        <aside className="rounded-md bg-surface-secondary px-3 py-2">
+        <aside className="rounded-xl bg-surface-secondary px-4 py-3">
           <p className="text-xs leading-relaxed text-muted-foreground">
             The initial valuation (when positive) also records your initial
             contribution automatically so net invested capital is tracked from

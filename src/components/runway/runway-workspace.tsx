@@ -9,7 +9,7 @@ import type {
   RunwayHolding,
   RunwaySettings,
 } from '@/lib/domain/models/runway.types';
-import { RunwayFields, RunwayNumberField } from './runway-fields';
+import { RunwayFields } from './runway-fields';
 import { readRunwayForm } from './runway-form-data';
 import { RunwayResults } from './runway-results';
 import { RunwayCharts } from './runway-charts';
@@ -79,7 +79,7 @@ export function RunwayWorkspace({
               <Button
                 type="submit"
                 disabled={pending || !draft || !dirty}
-                className="h-12 w-full px-6 lg:w-auto"
+                className="h-12 w-full px-6 xl:w-auto"
               >
                 {pending ? 'Saving…' : 'Save settings'}
               </Button>
@@ -101,7 +101,7 @@ export function RunwayWorkspace({
             Runway
           </h2>
           {projection && draft ? (
-            <div className="grid gap-5 xl:grid-cols-2">
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
               <RunwayResults projection={projection} settings={draft} />
               <RunwayCharts
                 projection={projection}
@@ -116,22 +116,12 @@ export function RunwayWorkspace({
             </div>
           )}
         </section>
-        <section aria-labelledby="fire-heading" className="space-y-4">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        {projection && draft && (
+          <section aria-labelledby="fire-heading" className="space-y-4">
             <h2 id="fire-heading" className="text-xl font-semibold">
               FIRE
             </h2>
-            <div className="w-full sm:max-w-sm">
-              <RunwayNumberField
-                name="monthlyContribution"
-                label="Monthly investment after living costs (EUR)"
-                value={settings?.monthlyContribution ?? 0}
-                prominent
-              />
-            </div>
-          </div>
-          {projection && draft && (
-            <div className="grid gap-5 xl:grid-cols-2">
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
               <FireResults projection={projection} />
               <RunwayCharts
                 projection={projection}
@@ -139,8 +129,8 @@ export function RunwayWorkspace({
                 scenario="fire"
               />
             </div>
-          )}
-        </section>
+          </section>
+        )}
         {projection && draft && (
           <RunwayAssumptions projection={projection} settings={draft} />
         )}

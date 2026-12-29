@@ -37,7 +37,7 @@ export function FormActions({
       </LoadingButton>
       <Link
         href="/dashboard"
-        className="inline-flex min-h-10 items-center rounded-md px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex min-h-10 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Cancel
       </Link>
@@ -55,7 +55,7 @@ export function FormError({ error }: { error: string | null }) {
   if (!error) return null;
   return (
     <p
-      className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive"
+      className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive"
       role="alert"
       aria-live="assertive"
     >

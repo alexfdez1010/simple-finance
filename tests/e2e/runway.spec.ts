@@ -317,12 +317,12 @@ test('keeps the simulation usable on mobile and exposes readable chart figures',
     2,
   );
   expect(
-    Math.abs(coverageBounds!.width - drawdownBounds!.width),
+    Math.abs(coverageBounds!.width - fireBounds!.width),
   ).toBeLessThanOrEqual(2);
   expect(Math.abs(fireBounds!.y - wealthBounds!.y)).toBeLessThanOrEqual(2);
-  expect(Math.abs(fireBounds!.width - wealthBounds!.width)).toBeLessThanOrEqual(
-    2,
-  );
+  expect(
+    Math.abs(drawdownBounds!.width - wealthBounds!.width),
+  ).toBeLessThanOrEqual(2);
   await page.screenshot({
     path: test.info().outputPath('runway-desktop.png'),
     fullPage: true,
@@ -358,4 +358,20 @@ test('keeps the simulation usable on mobile and exposes readable chart figures',
     path: test.info().outputPath('runway-mobile.png'),
     fullPage: true,
   });
+});
+
+/** Stored decimal rates must return as clean percentages that the browser accepts on the next save. */
+test('reloads fractional inflation without floating-point residue', async ({
+  page,
+}) => {
+  await enterMonthlyCost(page, '1000', '2.2');
+  const save = page.getByRole('button', { name: 'Save settings', exact: true });
+  await save.click();
+  await expect(page.getByRole('status')).toContainText('Settings saved');
+  await page.reload();
+  const inflation = page.getByLabel('Annual inflation (%)', { exact: true });
+  await expect(inflation).toHaveValue('2.2');
+  await enterMonthlyCost(page, '1100', '2.2');
+  await save.click();
+  await expect(page.getByRole('status')).toContainText('Settings saved');
 });
